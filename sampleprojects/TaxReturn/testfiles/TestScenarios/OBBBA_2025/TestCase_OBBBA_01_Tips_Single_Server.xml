@@ -20,15 +20,11 @@
    <city>Houston</city>
 
    <!-- Expected values for validation -->
-   <!-- W-2 Wages: $30,000 base -->
-   <!-- Tip Income: $35,000 (eligible for deduction) -->
-   <!-- Total Income: $65,000 -->
-   <!-- Tips Deduction: $25,000 (capped at max) -->
-   <!-- AGI: $65,000 - $25,000 = $40,000 -->
-   <!-- Standard Deduction: $15,000 -->
-   <!-- Taxable Income: $40,000 - $15,000 = $25,000 -->
-   <!-- Tax: 10% of $11,600 = $1,160 + 12% of $13,400 = $1,608 = $2,768 -->
-   <expected_agi>40000</expected_agi>
+   <!-- W-2 wages $30,000 + tips $35,000 = AGI $65,000 (Form 1040 line 11). -->
+   <!-- Tips deduction: $25,000 (capped), taken after AGI on Schedule 1-A, Form 1040 line 13b (#1345). -->
+   <!-- Taxable income: $65,000 - $15,750 standard - $25,000 = $24,250 -->
+   <!-- Tax (2025 single): 10% x 11,925 = 1,192.50 + 12% x 12,325 = 1,479 = $2,671.50 -->
+   <expected_agi>65000</expected_agi>
    <expected_taxable_income>24250</expected_taxable_income>
    <expected_total_tax>2671.5</expected_total_tax>
    <expected_refund>0</expected_refund>

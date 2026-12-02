@@ -57,7 +57,11 @@ const (
 	// Military_07 from its inputs. Clean: Military_07, OBBBA_11, ID_02,
 	// ME_Senior, Retirement_07/08/09. OBBBA_06 now states its lawful AGI and
 	// fails it until #1345 takes the tips deduction after AGI: 361 + 7 - 1.
-	scenariosCleanFloor = 367
+	// #1345 takes the tips and overtime deductions after AGI too (Form 1040
+	// line 13b). OBBBA_01, 02 and 04, which stated AGI net of the deductions,
+	// are worked again from their inputs and stay clean; OBBBA_06 and 10
+	// come clean: 367 + 2.
+	scenariosCleanFloor = 369
 	scenariosRunFloor   = 525
 )
 

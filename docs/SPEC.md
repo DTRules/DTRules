@@ -690,20 +690,26 @@ load-bearing enough to record:
   which takes the $25,000 amounts. `TestSocialSecurityTaxablePartOnly`
   works five returns through the worksheet, each with the benefits on the
   taxpayer and as an income entity.
-- **The OBBBA senior deduction is taken after AGI (Form 1040 line 13b;
-  2025 Schedule 1-A Part V).** `Calculate_Taxable_Income` performs
-  `Calculate_Senior_Deduction` once AGI is final, so its MAGI includes the
-  taxable Social Security: $6,000 per taxpayer 65 or older, each reduced by
+- **The OBBBA deductions are taken after AGI (Form 1040 line 13b; 2025
+  Schedule 1-A).** None is an adjustment to income, so none is in
+  `total_adjustments` or AGI. `Calculate_Taxable_Income` performs
+  `Calculate_OBBBA_Deductions` (tips, Part II; overtime, Part III) and then
+  `Calculate_Senior_Deduction` (Part V) once AGI is final, so each phase-out
+  tests a MAGI that includes the taxable Social Security and the tips and
+  overtime themselves (#1345). The tips and overtime phase-outs are still
+  modelled as a cliff at $150,000 ($300,000 joint), not the statute's $100
+  reduction per $1,000 over it, so OBBBA_05, 07 and 09 fail. The senior
+  deduction is $6,000 per taxpayer 65 or older, each reduced by
   `senior_phaseout_rate` (6%) of AGI over $75,000 ($150,000 joint), not
   below zero, and none on a married-filing-separately return. Taxable income
-  is AGI less the standard or itemized deduction, the QBI deduction and the
-  senior deduction. MAGI adds nothing to AGI, because no foreign or
+  is AGI less the standard or itemized deduction, the QBI deduction, the
+  tips and overtime deductions and the senior deduction. MAGI adds nothing to AGI, because no foreign or
   possession exclusion is modelled. `TestSeniorDeductionAfterAGI` holds the
-  phase-out, the separate-return bar and AGI unchanged by the deduction. The
-  tips and overtime deductions belong on the same line but the rules still
-  subtract them in reaching AGI (#1345). OBBBA_06 states the lawful AGI and
-  fails its AGI check until that is fixed, and `TestOBBBADeductions` pins AGI
-  net of them. OR_01 and CA_01, among the military-retirement scenarios,
+  phase-out, the separate-return bar and AGI unchanged by the deduction;
+  `TestOBBBADeductionsAfterAGI` does the same for tips and overtime, and
+  `TestOBBBADeductions` (build tag `archive`) holds OBBBA_01 to 06 at
+  their lawful AGI. The Pub.
+  915 provisional income needs no add-back for them. OR_01 and CA_01, among the military-retirement scenarios,
   state the lawful senior deduction (OR_01 $6,000 at $75,000; CA_01 $6,000
   less 6% of $5,000 = $5,700) and now pass their federal check; they fail
   only their state check, as the military-retirement paragraph above says. NC_01 and PA_01 carry

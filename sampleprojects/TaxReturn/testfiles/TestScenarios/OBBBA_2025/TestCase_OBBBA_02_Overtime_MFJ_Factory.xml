@@ -20,17 +20,12 @@
    <city>Cleveland</city>
 
    <!-- Expected values for validation -->
-   <!-- Primary W-2: $55,000 base + $18,000 overtime -->
-   <!-- Spouse W-2: $42,000 -->
-   <!-- Total Income: $55,000 + $18,000 + $42,000 = $115,000 -->
-   <!-- Overtime Deduction: $18,000 (under $25k cap for MFJ) -->
-   <!-- AGI: $115,000 - $18,000 = $97,000 -->
-   <!-- Standard Deduction (MFJ): $30,000 -->
-   <!-- Taxable Income: $97,000 - $30,000 = $67,000 -->
-   <!-- Tax: 10%(23,200) + 12%(43,800) = $7,576 -->
-   <!-- CTC: $2,000 (Tommy age 10) -->
-   <!-- Total Tax: $7,576 - $2,000 = $5,576 -->
-   <expected_agi>97000</expected_agi>
+   <!-- Primary W-2 $55,000 + overtime $18,000; spouse W-2 $42,000: AGI $115,000 (Form 1040 line 11). -->
+   <!-- Overtime deduction: $18,000 (under the $25,000 joint cap), taken after AGI on Schedule 1-A, Form 1040 line 13b (#1345). -->
+   <!-- Taxable income: $115,000 - $31,500 standard (MFJ) - $18,000 = $65,500 -->
+   <!-- Tax (2025 MFJ): 10% x 23,850 = 2,385 + 12% x 41,650 = 4,998 = $7,383 -->
+   <!-- Child tax credit: $2,200 (Tommy, 10). Total tax: $7,383 - $2,200 = $5,183 -->
+   <expected_agi>115000</expected_agi>
    <expected_taxable_income>65500</expected_taxable_income>
    <expected_total_tax>5183</expected_total_tax>
    <expected_refund>0</expected_refund>

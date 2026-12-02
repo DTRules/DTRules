@@ -20,17 +20,11 @@
    <city>Las Vegas</city>
 
    <!-- Expected values for validation -->
-   <!-- Base W-2: $35,000 -->
-   <!-- Tip Income: $45,000 -->
-   <!-- Overtime: $8,000 -->
-   <!-- Total Income: $88,000 -->
-   <!-- Tips Deduction: $25,000 (capped at max) -->
-   <!-- Overtime Deduction: $8,000 (under $12.5k cap for Single) -->
-   <!-- Total OBBBA Deductions: $33,000 -->
-   <!-- AGI: $55,000 -->
-   <!-- Standard Deduction: $15,000 -->
-   <!-- Taxable Income: $40,000 -->
-   <expected_agi>55000</expected_agi>
+   <!-- W-2 $35,000 + tips $45,000 + overtime $8,000 = AGI $88,000 (Form 1040 line 11). -->
+   <!-- Schedule 1-A, Form 1040 line 13b, after AGI (#1345): tips $25,000 (capped) + overtime $8,000 (under the $12,500 single cap) = $33,000 -->
+   <!-- Taxable income: $88,000 - $15,750 standard - $33,000 = $39,250 -->
+   <!-- Tax (2025 single): 10% x 11,925 = 1,192.50 + 12% x 27,325 = 3,279 = $4,471.50 -->
+   <expected_agi>88000</expected_agi>
    <expected_taxable_income>39250</expected_taxable_income>
    <expected_total_tax>4471.5</expected_total_tax>
    <expected_refund>0</expected_refund>
