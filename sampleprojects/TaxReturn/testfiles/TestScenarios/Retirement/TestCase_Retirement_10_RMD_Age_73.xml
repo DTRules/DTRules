@@ -23,12 +23,15 @@
 
    <!-- Income: $45,000 pension + $18,868 RMD + $28,000 SS (50% taxable) -->
    <!-- Provisional Income: $45,000 + $18,868 + $14,000 = $77,868 (> $44k threshold) -->
-   <!-- Taxable SS (85% tier): ~$23,800 (85% of $28,000) -->
+   <!-- Taxable SS, Pub. 915 Worksheet 1 (MFJ): line 10 = 45,868; line 12 = 33,868; line 15 = 6,000;
+        line 17 = 6,000 + 85% x 33,868 = 34,787.80; line 18 = 85% x 28,000 = 23,800; taxable = $23,800 -->
    <!-- AGI: $45,000 + $18,868 + $23,800 = $87,668 -->
-   <!-- Standard Deduction: $30,000 + $3,100 (both seniors) = $33,100 -->
-   <!-- Taxable Income: $54,568 -->
+   <!-- Standard Deduction (2025, MFJ, both 65+): $31,500 + 2 x $1,600 = $34,700 -->
+   <!-- Senior deduction (Schedule 1-A, line 13b): 2 x $6,000 = $12,000 (MAGI under $150,000) -->
+   <!-- Taxable Income: 87,668 - 34,700 - 12,000 = $40,968 (#1335). The rules do not read
+        ira_distribution_taxable, so they leave the RMD out of AGI and fail this scenario. -->
    <expected_agi>87668</expected_agi>
-   <expected_taxable_income>54568</expected_taxable_income>
+   <expected_taxable_income>40968</expected_taxable_income>
    <expected_rmd>18868</expected_rmd>
 
    <taxpayers>

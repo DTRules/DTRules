@@ -24,7 +24,12 @@
    <city>Green Bay</city>
 
    <!-- Expected values for validation -->
-   <!-- AGI: $60,000 (pension) + $35,000 (SS) = $95,000 -->
+   <!-- Federal AGI, worked from the inputs below (2025; #1335): pension $60,000 + taxable Social
+        Security. Pub. 915 Worksheet 1 (MFJ): line 8 provisional income 60,000 + 17,500 = 77,500;
+        line 10 = 45,500; line 12 = 33,500; line 15 = 6,000; line 17 = 6,000 + 85% x 33,500
+        = 34,475; line 18 = 85% x 35,000 = 29,750; taxable benefits = $29,750 (the
+        taxable_amount below). AGI = 60,000 + 29,750 = $89,750, not the whole $95,000.
+        The Wisconsin lines that follow predate #1335 and are not checked by the rules. -->
    <!-- WI AGI: $95,000 - $48,000 (retirement exclusion) = $47,000 -->
    <!-- Standard Deduction: $26,510 -->
    <!-- Taxable Income: $20,490 -->
@@ -32,7 +37,7 @@
         - First $10,000 at 3.5% = $350
         - Remaining $10,490 at 4.4% = $461.56
         - Total: $811.56 -->
-   <expected_agi>95000</expected_agi>
+   <expected_agi>89750</expected_agi>
    <expected_wi_agi>47000</expected_wi_agi>
    <expected_wi_taxable_income>20490</expected_wi_taxable_income>
    <expected_wi_tax>812</expected_wi_tax>

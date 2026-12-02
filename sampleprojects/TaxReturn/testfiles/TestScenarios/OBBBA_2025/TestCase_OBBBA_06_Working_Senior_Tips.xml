@@ -19,21 +19,23 @@
    <state>AZ</state>
    <city>Phoenix</city>
 
-   <!-- Expected values for validation -->
-   <!-- Part-time W-2: $18,000 -->
-   <!-- Tip Income: $12,000 -->
-   <!-- Social Security: $22,000 -->
-   <!-- Total Income: $52,000 -->
-   <!-- Tips Deduction: $12,000 (under cap) -->
-   <!-- Senior OBBBA Deduction: $6,000 -->
-   <!-- Total OBBBA Deductions: $18,000 -->
-   <!-- AGI: $52,000 - $18,000 = $34,000 -->
-   <!-- Standard Deduction for Single 65+: $15,000 + $2,000 = $17,000 -->
-   <!-- Taxable Income: $34,000 - $17,000 = $17,000 -->
-   <!-- Tax: 10% of $11,600 = $1,160 + 12% of $5,400 = $648 = $1,808 -->
-   <expected_agi>34000</expected_agi>
-   <expected_taxable_income>16250</expected_taxable_income>
-   <expected_total_tax>1711.5</expected_total_tax>
+   <!-- Expected values, worked from the inputs below and the 2025 law (#1335):
+        Wages $18,000 + tips $12,000 = $30,000 (line 1). Social Security benefits $22,000 (line 6a).
+        Pub. 915 Worksheet 1 (Single): line 2 = 11,000; line 3 = 30,000; line 8 provisional
+          income 41,000; line 10 = 41,000 - 25,000 = 16,000; line 11 9,000; line 12 = 7,000;
+          line 13 = 9,000; line 14 = 4,500; line 15 lesser of 11,000 and 4,500 = 4,500;
+          line 16 = 85% x 7,000 = 5,950; line 17 = 10,450; line 18 = 18,700;
+          taxable benefits (line 6b) = $10,450.
+        AGI (line 11): 30,000 + 10,450 = $40,450. The tips deduction is not an adjustment to
+          income; the rules still subtract it in reaching AGI and print $28,450, so this
+          scenario fails its AGI check until #1345 moves it to line 13b.
+        Standard deduction (Single, 65+, born 1958): 15,750 + 2,000 = $17,750.
+        Schedule 1-A (line 13b): tips $12,000 (under the $25,000 cap; MAGI under $150,000)
+          + senior $6,000 (MAGI under $75,000) = $18,000.
+        Taxable income: 40,450 - 17,750 - 18,000 = $4,700. Tax: 10% x 4,700 = $470. -->
+   <expected_agi>40450</expected_agi>
+   <expected_taxable_income>4700</expected_taxable_income>
+   <expected_total_tax>470</expected_total_tax>
    <expected_refund>0</expected_refund>
 
    <taxpayer>

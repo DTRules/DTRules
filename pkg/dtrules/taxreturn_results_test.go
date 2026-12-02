@@ -268,9 +268,9 @@ func TestOBBBADeductions(t *testing.T) {
 		{
 			name:            "Senior_SS_MFJ",
 			file:            "TestCase_OBBBA_03_Senior_SS_MFJ.xml",
-			expectedAGI:     48000, // $60k (SS+pension) - $12k senior deduction
-			expectedTaxable: 13300, // $48k - $34.7k std ($31.5k MFJ + 2x$1.6k for 65+)
-			expectedTax:     1330,  // 10% of $13,300
+			expectedAGI:     29000, // $24k pension + $5k taxable SS (Pub. 915; #1335)
+			expectedTaxable: 0,     // $29k - $34.7k std - $12k senior (line 13b), floored
+			expectedTax:     0,
 			expectedRefund:  0,
 		},
 		{
@@ -292,9 +292,13 @@ func TestOBBBADeductions(t *testing.T) {
 		{
 			name:            "Working_Senior_Tips",
 			file:            "TestCase_OBBBA_06_Working_Senior_Tips.xml",
-			expectedAGI:     34000, // $52k - $12k tips - $6k senior
-			expectedTaxable: 16250, // AGI - $17.75k std ($15.75k Single + $2k for 65+)
-			expectedTax:     1712,  // 2025 Single brackets on $16,250
+			// $30k wages+tips + $10,450 taxable SS (Pub. 915) - $12k tips. Like the
+			// tips and overtime cases above, this is AGI net of the tips deduction,
+			// which the rules still take above the line; the lawful line 11 is
+			// $40,450, which the scenario file states (#1345).
+			expectedAGI:     28450,
+			expectedTaxable: 4700, // $40,450 - $17.75k std - $12k tips - $6k senior
+			expectedTax:     470,  // 10% of $4,700
 			expectedRefund:  0,
 		},
 	}

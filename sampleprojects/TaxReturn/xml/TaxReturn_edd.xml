@@ -350,8 +350,9 @@
 		<field name="se_tax_rate" type="double" subtype="" access="r" input="" default_value="0.153" comment="SE tax rate: 15.3% (12.4% SS + 2.9% Medicare)"></field>
 		<field name="se_threshold" type="double" subtype="" access="r" input="" default_value="400" comment="Minimum SE income to file SE tax"></field>
 		<field name="senior_deduction_amount" type="double" subtype="" access="r" input="" default_value="6000" comment="Additional deduction per senior ($6,000)"></field>
-		<field name="senior_phaseout_joint" type="double" subtype="" access="r" input="" default_value="150000" comment="Senior deduction phase-out threshold MFJ"></field>
-		<field name="senior_phaseout_single" type="double" subtype="" access="r" input="" default_value="75000" comment="Senior deduction phase-out threshold Single"></field>
+		<field name="senior_phaseout_joint" type="double" subtype="" access="r" input="" default_value="150000" comment="Senior deduction phase-out threshold, joint return: MAGI over $150,000 (2025 Schedule 1-A line 38)"></field>
+		<field name="senior_phaseout_rate" type="double" subtype="" access="r" input="" default_value="0.06" comment="Senior deduction phase-out: each $6,000 is reduced by 6% of MAGI over the threshold (IRC 151(d)(5)(C) as added by P.L. 119-21 sec. 70103; 2025 Schedule 1-A Part V lines 37-41)"></field>
+		<field name="senior_phaseout_single" type="double" subtype="" access="r" input="" default_value="75000" comment="Senior deduction phase-out threshold, every other return: MAGI over $75,000 (2025 Schedule 1-A line 38)"></field>
 		<field name="social_security_rate" type="double" subtype="" access="r" input="" default_value="0.062" comment="Social Security tax rate 6.2% (employer share)"></field>
 		<field name="ss_additional_amount_mfj" type="double" subtype="" access="r" input="" default_value="44000" comment="SS additional amount MFJ (Pub 915)"></field>
 		<field name="ss_additional_amount_single" type="double" subtype="" access="r" input="" default_value="34000" comment="SS additional amount Single/HOH (Pub 915)"></field>
@@ -1143,7 +1144,7 @@
 		<field name="preferential_rate_income" type="double" subtype="" access="rw" input="" default_value="0" comment="LTCG + qualified dividends taxed at preferential rates (Schedule D Tax Worksheet)"></field>
 		<field name="premium_tax_credit" type="double" subtype="" access="rw" input="" default_value="0" comment="Premium Tax Credit (Form 8962)"></field>
 		<field name="prior_year_amt_credit" type="double" subtype="" access="rw" input="" default_value="0" comment="Prior year AMT credit (Form 8801)"></field>
-		<field name="provisional_income" type="double" subtype="" access="rw" input="" default_value="0" comment="AGI + 50% SS + tax-exempt interest (Pub 915)"></field>
+		<field name="provisional_income" type="double" subtype="" access="rw" input="" default_value="0" comment="Pub. 915 Worksheet 1 line 8 (2025): income other than Social Security, plus half the benefits, less the Schedule 1 adjustments the worksheet allows (line 7 omits student loan interest and the OBBBA deductions, which are not adjustments to income)"></field>
 		<field name="ptc_repayment" type="double" subtype="" access="rw" input="" default_value="0" comment="Excess APTC repayment"></field>
 		<field name="qbi_deduction" type="double" subtype="" access="rw" input="" default_value="0" comment="QBI deduction (Form 1040 Line 13)"></field>
 		<field name="qbi_from_income" type="double" subtype="" access="rw" input="" default_value="0" comment="20% of qualified business income"></field>
@@ -1168,11 +1169,14 @@
 		<field name="se_base" type="double" subtype="" access="rw" input="" default_value="0" comment="SE tax base: total SE income x 92.35% (Schedule SE line 4a)"></field>
 		<field name="se_tax" type="double" subtype="" access="rw" input="" default_value="0" comment="Self-employment tax (Schedule SE)"></field>
 		<field name="senior_count" type="integer" subtype="" access="rw" input="" default_value="0" comment="Number of seniors (65+) for deduction"></field>
-		<field name="senior_deduction" type="double" subtype="" access="rw" input="" default_value="0" comment="Senior Additional deduction (OBBBA 2025, $6k per senior)"></field>
+		<field name="senior_deduction" type="double" subtype="" access="rw" input="" default_value="0" comment="Enhanced deduction for seniors (OBBBA 2025; 2025 Schedule 1-A Part V, Form 1040 line 13b): $6,000 per taxpayer 65 or older, each reduced by 6% of MAGI over $75,000 ($150,000 joint), none on a separate return. Taken after AGI, not an adjustment to income"></field>
 		<field name="senior_std_count" type="integer" subtype="" access="rw" input="" default_value="0" comment="Seniors counted for the additional standard deduction (not gated on W-2 income)"></field>
 		<field name="sgli_exclusion" type="double" subtype="" access="rw" input="" default_value="0" comment="SGLI life insurance exclusion"></field>
 		<field name="small_employer_health_credit" type="double" subtype="" access="rw" input="main" default_value="0" comment="Small Employer Health Insurance Credit (Form 8941)"></field>
 		<field name="small_employer_pension_credit" type="double" subtype="" access="rw" input="main" default_value="0" comment="Small Employer Pension Plan Startup Credit (Form 8881)"></field>
+		<field name="ss_base_tier_width" type="double" subtype="" access="rw" input="" default_value="0" comment="Pub. 915 Worksheet 1 line 11 (2025): $9,000 ($12,000 MFJ), the adjusted base amount less the base amount"></field>
+		<field name="ss_excess_over_adjusted_base" type="double" subtype="" access="rw" input="" default_value="0" comment="Pub. 915 Worksheet 1 line 12 (2025): provisional income less the adjusted base amount ($34,000; $44,000 MFJ), not less than 0"></field>
+		<field name="ss_excess_over_base" type="double" subtype="" access="rw" input="" default_value="0" comment="Pub. 915 Worksheet 1 line 10 (2025): provisional income less the base amount ($25,000; $32,000 MFJ), not less than 0"></field>
 		<field name="ss_taxable_percentage" type="double" subtype="" access="rw" input="" default_value="0" comment="0, 0.50, or 0.85 SS taxable rate"></field>
 		<field name="standard_deduction" type="double" subtype="" access="rw" input="" default_value="0" comment="Standard deduction amount"></field>
 		<field name="state_calc_agi" type="double" subtype="" access="rw" input="" default_value="0" comment="The AGI a state calculation runs against. Federal AGI for the resident state; the roster entry state_agi for a non-resident one. State rate logic reads this rather than result.agi so the same table can be run for more than one state (#1177)."></field>
@@ -1242,7 +1246,7 @@
 		<field name="total_noncash_charitable" type="double" subtype="" access="rw" input="" default_value="0" comment="Total noncash charitable contributions (Form 8283)"></field>
 		<field name="total_nonrefundable_credits" type="double" subtype="" access="rw" input="" default_value="0" comment="Total non-refundable credits applied"></field>
 		<field name="total_nontaxable_pension" type="double" subtype="" access="rw" input="" default_value="0.0" comment="Schedule R line 13c: nontaxable social security and other nontaxable pensions, annuities or disability income, totalled across the elderly_disabled array. Reduces the initial amount before the credit rate applies."></field>
-		<field name="total_obbba_deductions" type="double" subtype="" access="rw" input="" default_value="0" comment="Total OBBBA deductions (tips + overtime + senior)"></field>
+		<field name="total_obbba_deductions" type="double" subtype="" access="rw" input="" default_value="0" comment="OBBBA tips and overtime deductions, which the rules still subtract in reaching AGI (the law takes them after AGI on Schedule 1-A). The senior deduction is not in this total: Calculate_Taxable_Income takes it after AGI"></field>
 		<field name="total_odc" type="double" subtype="" access="rw" input="" default_value="0" comment="Total Other Dependent Credit"></field>
 		<field name="total_other_income" type="double" subtype="" access="rw" input="" default_value="0" comment="Other income"></field>
 		<field name="total_overtime_income" type="double" subtype="" access="rw" input="" default_value="0" comment="Total overtime income across all taxpayers"></field>
@@ -1355,6 +1359,7 @@
 		<field name="military_branch" type="string" subtype="" access="r" input="main" default_value="" comment="Branch: army, navy, air_force, marines, coast_guard, space_force"></field>
 		<field name="military_rank" type="string" subtype="" access="r" input="main" default_value="" comment="Military rank: enlisted, warrant_officer, commissioned_officer"></field>
 		<field name="military_retirement_pay" type="double" subtype="" access="rw" input="main" default_value="0" comment="Military retirement pension (Form 1099-R)"></field>
+		<field name="military_retirement_withholding" type="double" subtype="" access="rw" input="main" default_value="0" comment="Federal income tax withheld from military retired pay (Form 1099-R box 4; Form 1040 line 25b)"></field>
 		<field name="moving_distance_miles" type="integer" subtype="" access="r" input="main" default_value="0" comment="Distance of move in miles"></field>
 		<field name="moving_expense_reimbursement" type="double" subtype="" access="rw" input="main" default_value="0" comment="Military moving expense reimbursement (nontaxable for military)"></field>
 		<field name="moving_expenses_paid" type="double" subtype="" access="rw" input="main" default_value="0" comment="Out-of-pocket moving expenses (deductible for military PCS)"></field>
