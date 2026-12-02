@@ -305,6 +305,16 @@ and writes it on the `--save` root as `<dtrules-data changed="true|false">`.
 
 **Dates and time.** A date value is an instant that carries a zone.
 
+- A zone is named as an IANA name (`America/Chicago`) or an ISO 8601 fixed
+  offset (`+05:45`); `dtrules.ResolveZone` resolves both. An IANA name is read
+  from the host's zone database when there is one (`$ZONEINFO`, then
+  `/usr/share/zoneinfo` and the other system locations), and otherwise from
+  the copy `pkg/dtrules` bundles by importing `time/tzdata` (#1342). So a name
+  resolves on every host, minimal containers included, at a cost of about
+  450 KB per binary. Where a host database exists it wins, so a host whose
+  database is older or newer than the bundled one can disagree about a zone
+  whose rules changed between the two releases.
+
 - `d + N days|months|years` is calendar arithmetic (Go `AddDate` in the date's
   zone): the wall-clock time is kept and the date moves, so `d + 1 days` across
   a daylight-saving change is 23 or 25 hours later. `months from` and `years

@@ -19,6 +19,12 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	// Bundle the IANA zone database into every binary that links the
+	// engine, so a zone a rule names resolves on any host, including
+	// minimal containers with no /usr/share/zoneinfo (#1342). It costs
+	// about 450 KB per binary.
+	_ "time/tzdata"
 )
 
 // ResolveZone parses an IANA timezone name or an ISO 8601 fixed offset and
@@ -30,7 +36,10 @@ import (
 //  2. ISO 8601 fixed offset: +HH:MM, -HH:MM, +HHMM, -HHMM, +HH, -HH.
 //     Resolved via time.FixedZone — supports arbitrary 15-minute offsets
 //     such as +05:45 (Asia/Kathmandu).
-//  3. IANA name: time.LoadLocation, which uses the bundled tzdata.
+//  3. IANA name: time.LoadLocation. It reads the host's zone database
+//     when there is one ($ZONEINFO, then /usr/share/zoneinfo and the other
+//     system locations) and otherwise the copy of the database this
+//     package bundles through time/tzdata, so the name always resolves.
 //  4. Anything else → structured error pointing the caller at the two
 //     supported formats.
 func ResolveZone(s string) (*time.Location, error) {
