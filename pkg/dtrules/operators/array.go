@@ -16,7 +16,6 @@
 package operators
 
 import (
-	"math/rand"
 	"sort"
 
 	"github.com/DTRules/DTRules/pkg/dtrules"
@@ -482,7 +481,8 @@ func opMerge(state dtrules.State) error {
 	return state.DataPush(newArr)
 }
 
-// opRandomize: ( array -- ) randomizes the order of elements in the array
+// opRandomize: ( array -- ) randomizes the order of elements in the array,
+// drawing from the state's seeded generator so a run is reproducible (#1341)
 func opRandomize(state dtrules.State) error {
 	arrayObj, err := state.DataPop()
 	if err != nil {
@@ -496,9 +496,10 @@ func opRandomize(state dtrules.State) error {
 	defer dtrules.WatchArray(state, arr)()
 	elements := arr.GetIterator()
 	size := len(elements)
+	rng := state.Random()
 	for i := 0; i < 10; i++ {
 		for j := 0; j < size; j++ {
-			x := rand.Intn(size)
+			x := rng.Intn(size)
 			elements[j], elements[x] = elements[x], elements[j]
 		}
 	}

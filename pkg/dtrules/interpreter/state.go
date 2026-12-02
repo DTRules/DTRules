@@ -222,6 +222,11 @@ func NewDTState(session dtrules.Session) *DTState {
 	}
 }
 
+// Random returns the state's seeded random number generator (#1341).
+func (s *DTState) Random() *rand.Rand {
+	return s.Rand
+}
+
 // GetSession returns the session associated with this state.
 func (s *DTState) GetSession() dtrules.Session {
 	return s.session
