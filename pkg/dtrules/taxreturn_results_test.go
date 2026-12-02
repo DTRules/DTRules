@@ -252,16 +252,16 @@ func TestOBBBADeductions(t *testing.T) {
 		{
 			name:            "Tips_Single_Server",
 			file:            "TestCase_OBBBA_01_Tips_Single_Server.xml",
-			expectedAGI:     40000, // $65k - $25k tips deduction
-			expectedTaxable: 24250, // AGI - $15,750 OBBBA std deduction (Single)
+			expectedAGI:     65000, // $30k wages + $35k tips; the deduction is after AGI (#1345)
+			expectedTaxable: 24250, // AGI - $15,750 std (Single) - $25k tips (line 13b)
 			expectedTax:     2672,  // 2025 Single brackets on $24,250
 			expectedRefund:  0,
 		},
 		{
 			name:            "Overtime_MFJ_Factory",
 			file:            "TestCase_OBBBA_02_Overtime_MFJ_Factory.xml",
-			expectedAGI:     97000, // $115k - $18k overtime
-			expectedTaxable: 65500, // AGI - $31,500 OBBBA std deduction (MFJ)
+			expectedAGI:     115000, // wages + overtime; the deduction is after AGI (#1345)
+			expectedTaxable: 65500,  // AGI - $31,500 std (MFJ) - $18k overtime (line 13b)
 			expectedTax:     5183,  // 2025 MFJ brackets - $2.2k CTC (OBBBA)
 			expectedRefund:  0,
 		},
@@ -276,8 +276,8 @@ func TestOBBBADeductions(t *testing.T) {
 		{
 			name:            "Tips_Overtime_Combined",
 			file:            "TestCase_OBBBA_04_Tips_Overtime_Combined.xml",
-			expectedAGI:     55000, // $88k - $25k tips - $8k overtime
-			expectedTaxable: 39250, // AGI - $15,750 OBBBA std deduction (Single)
+			expectedAGI:     88000, // wages + tips + overtime; the deductions are after AGI (#1345)
+			expectedTaxable: 39250, // AGI - $15,750 std (Single) - $25k tips - $8k overtime (line 13b)
 			expectedTax:     4472,  // 2025 Single brackets on $39,250
 			expectedRefund:  0,
 		},
@@ -292,11 +292,9 @@ func TestOBBBADeductions(t *testing.T) {
 		{
 			name:            "Working_Senior_Tips",
 			file:            "TestCase_OBBBA_06_Working_Senior_Tips.xml",
-			// $30k wages+tips + $10,450 taxable SS (Pub. 915) - $12k tips. Like the
-			// tips and overtime cases above, this is AGI net of the tips deduction,
-			// which the rules still take above the line; the lawful line 11 is
-			// $40,450, which the scenario file states (#1345).
-			expectedAGI:     28450,
+			// $30k wages+tips + $10,450 taxable SS (Pub. 915; #1335). The tips
+			// deduction is taken after AGI, on line 13b (#1345).
+			expectedAGI:     40450,
 			expectedTaxable: 4700, // $40,450 - $17.75k std - $12k tips - $6k senior
 			expectedTax:     470,  // 10% of $4,700
 			expectedRefund:  0,

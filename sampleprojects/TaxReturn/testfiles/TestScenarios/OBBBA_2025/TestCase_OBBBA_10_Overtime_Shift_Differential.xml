@@ -21,18 +21,14 @@
    <city>Los Angeles</city>
 
    <!-- Expected values for validation -->
-   <!-- Base W-2: $68,000 -->
-   <!-- Shift Differential: $8,000 (NOT overtime - night shift premium) -->
-   <!-- Overtime Pay: $22,000 (time-and-a-half for extra hours) -->
-   <!-- Total Income: $98,000 -->
-   <!-- Overtime Deduction: $22,000 (only true overtime, not shift differential) -->
-   <!-- AGI: $98,000 - $22,000 = $76,000 -->
-   <!-- Standard Deduction: $15,000 -->
-   <!-- Taxable Income: $76,000 - $15,000 = $61,000 -->
-   <!-- Tax: 10%(11,600)+12%(35,550)+22%(13,850) = $8,855 -->
-   <expected_agi>76000</expected_agi>
-   <expected_taxable_income>61000</expected_taxable_income>
-   <expected_total_tax>8855</expected_total_tax>
+   <!-- Base W-2 $68,000 + shift differential $8,000 + overtime $22,000 = AGI $98,000 (Form 1040 line 11). -->
+   <!-- Overtime deduction: the $22,000 of overtime is capped at $12,500 for a single filer; the shift differential is not overtime. -->
+   <!-- It is taken after AGI on Schedule 1-A, Form 1040 line 13b (#1345). -->
+   <!-- Taxable income: $98,000 - $15,750 standard - $12,500 = $69,750 -->
+   <!-- Tax (2025 single): 10% x 11,925 = 1,192.50 + 12% x 36,550 = 4,386 + 22% x 21,275 = 4,680.50 = $10,259 -->
+   <expected_agi>98000</expected_agi>
+   <expected_taxable_income>69750</expected_taxable_income>
+   <expected_total_tax>10259</expected_total_tax>
    <expected_refund>0</expected_refund>
 
    <taxpayer>

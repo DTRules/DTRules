@@ -1136,7 +1136,7 @@
 		<field name="other_state_income" type="double" subtype="" access="rw" input="" default_value="0" comment="Income sourced to non-resident states and taxed there, summed across the roster; the base the resident state credits against (#1177)"></field>
 		<field name="other_state_tax_credit" type="double" subtype="" access="rw" input="" default_value="0" comment="Credit for taxes paid to other states: the lesser of other_state_tax_paid and the resident state tax attributable to other_state_income. Applied to the resident roster entry as state_credits (#1177)"></field>
 		<field name="other_state_tax_paid" type="double" subtype="" access="rw" input="" default_value="0" comment="Tax liability on the non-resident roster entries, summed. Liability, not withholding: a reciprocity-exempt state can have withholding and no liability, and a credit on withholding would refund tax that was never due (#1177)"></field>
-		<field name="overtime_deduction" type="double" subtype="" access="rw" input="" default_value="0" comment="No Tax on Overtime deduction (OBBBA 2025, max $12.5k/$25k)"></field>
+		<field name="overtime_deduction" type="double" subtype="" access="rw" input="" default_value="0" comment="No tax on overtime (OBBBA 2025; Schedule 1-A Part III): qualified overtime up to $12,500 ($25,000 joint), taken after AGI on Form 1040 line 13b; the phase-out tests MAGI, which is final AGI"></field>
 		<field name="pal_magi" type="double" subtype="" access="rw" input="" default_value="0" comment="Modified AGI for the rental loss special allowance (Form 8582 line 6), before any passive loss"></field>
 		<field name="pal_phaseout_reduction" type="double" subtype="" access="rw" input="" default_value="0" comment="PAL phaseout reduction amount"></field>
 		<field name="pal_reduced_allowance" type="double" subtype="" access="rw" input="" default_value="0" comment="PAL allowance after phaseout"></field>
@@ -1196,7 +1196,7 @@
 		<field name="taxable_income" type="double" subtype="" access="rw" input="" default_value="0" comment="Taxable income (Form 1040 Line 15)"></field>
 		<field name="taxable_income_before_nol" type="double" subtype="" access="rw" input="" default_value="0.0" comment="Taxable income figured without the NOL deduction. Pub. 536 caps the deduction at 80% of THIS, not of income after it."></field>
 		<field name="taxable_social_security" type="double" subtype="" access="rw" input="" default_value="0" comment="Taxable portion of Social Security"></field>
-		<field name="tips_deduction" type="double" subtype="" access="rw" input="" default_value="0" comment="No Tax on Tips deduction (OBBBA 2025, max $25k)"></field>
+		<field name="tips_deduction" type="double" subtype="" access="rw" input="" default_value="0" comment="No tax on tips (OBBBA 2025; Schedule 1-A Part II): qualified tips up to $25,000, taken after AGI on Form 1040 line 13b; the phase-out tests MAGI, which is final AGI"></field>
 		<field name="total_1231_gains" type="double" subtype="" access="rw" input="" default_value="0" comment="Total Section 1231 gains"></field>
 		<field name="total_1231_losses" type="double" subtype="" access="rw" input="" default_value="0" comment="Total Section 1231 losses"></field>
 		<field name="total_actc" type="double" subtype="" access="rw" input="" default_value="0" comment="Additional Child Tax Credit (refundable)"></field>
@@ -1246,7 +1246,7 @@
 		<field name="total_noncash_charitable" type="double" subtype="" access="rw" input="" default_value="0" comment="Total noncash charitable contributions (Form 8283)"></field>
 		<field name="total_nonrefundable_credits" type="double" subtype="" access="rw" input="" default_value="0" comment="Total non-refundable credits applied"></field>
 		<field name="total_nontaxable_pension" type="double" subtype="" access="rw" input="" default_value="0.0" comment="Schedule R line 13c: nontaxable social security and other nontaxable pensions, annuities or disability income, totalled across the elderly_disabled array. Reduces the initial amount before the credit rate applies."></field>
-		<field name="total_obbba_deductions" type="double" subtype="" access="rw" input="" default_value="0" comment="OBBBA tips and overtime deductions, which the rules still subtract in reaching AGI (the law takes them after AGI on Schedule 1-A). The senior deduction is not in this total: Calculate_Taxable_Income takes it after AGI"></field>
+		<field name="total_obbba_deductions" type="double" subtype="" access="rw" input="" default_value="0" comment="OBBBA tips and overtime deductions (2025 Schedule 1-A Parts II and III), taken after AGI on Form 1040 line 13b with the senior deduction; never part of total_adjustments or AGI (#1345)"></field>
 		<field name="total_odc" type="double" subtype="" access="rw" input="" default_value="0" comment="Total Other Dependent Credit"></field>
 		<field name="total_other_income" type="double" subtype="" access="rw" input="" default_value="0" comment="Other income"></field>
 		<field name="total_overtime_income" type="double" subtype="" access="rw" input="" default_value="0" comment="Total overtime income across all taxpayers"></field>

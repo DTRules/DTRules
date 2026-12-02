@@ -27,8 +27,7 @@
           line 16 = 85% x 7,000 = 5,950; line 17 = 10,450; line 18 = 18,700;
           taxable benefits (line 6b) = $10,450.
         AGI (line 11): 30,000 + 10,450 = $40,450. The tips deduction is not an adjustment to
-          income; the rules still subtract it in reaching AGI and print $28,450, so this
-          scenario fails its AGI check until #1345 moves it to line 13b.
+          income: it is taken after AGI, on line 13b (#1345).
         Standard deduction (Single, 65+, born 1958): 15,750 + 2,000 = $17,750.
         Schedule 1-A (line 13b): tips $12,000 (under the $25,000 cap; MAGI under $150,000)
           + senior $6,000 (MAGI under $75,000) = $18,000.
