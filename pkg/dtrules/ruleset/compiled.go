@@ -42,6 +42,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
+	"slices"
 
 	"github.com/DTRules/DTRules/pkg/dtrules"
 )
@@ -97,13 +99,9 @@ func (rs *CompiledRuleSet) AddTable(table *CompiledTable) {
 	rs.Tables[table.Name] = table
 }
 
-// TableNames returns the names of all tables in the ruleset.
+// TableNames returns the names of all tables in the ruleset, sorted.
 func (rs *CompiledRuleSet) TableNames() []string {
-	names := make([]string, 0, len(rs.Tables))
-	for name := range rs.Tables {
-		names = append(names, name)
-	}
-	return names
+	return slices.Sorted(maps.Keys(rs.Tables))
 }
 
 // EntityDefinition describes an entity type.
@@ -323,7 +321,9 @@ func NewActionNode(actionIndices []int, column int) *CompiledNode {
 	}
 }
 
-// Serialize writes the ruleset to binary format.
+// Serialize writes the ruleset to binary format. The output is a function
+// of the ruleset alone: tables and metadata are written in sorted key order,
+// so serialising the same ruleset twice gives the same bytes (#1343).
 func (rs *CompiledRuleSet) Serialize(w io.Writer) error {
 	// Magic number
 	if _, err := w.Write([]byte(RuleSetMagic)); err != nil {
@@ -362,8 +362,9 @@ func (rs *CompiledRuleSet) Serialize(w io.Writer) error {
 		return fmt.Errorf("write table count: %w", err)
 	}
 
-	// Tables
-	for name, table := range rs.Tables {
+	// Tables, in name order
+	for _, name := range rs.TableNames() {
+		table := rs.Tables[name]
 		if err := writeString(w, name); err != nil {
 			return fmt.Errorf("write table name %s: %w", name, err)
 		}
@@ -377,8 +378,9 @@ func (rs *CompiledRuleSet) Serialize(w io.Writer) error {
 		return fmt.Errorf("write metadata count: %w", err)
 	}
 
-	// Metadata
-	for k, v := range rs.Metadata {
+	// Metadata, in key order
+	for _, k := range slices.Sorted(maps.Keys(rs.Metadata)) {
+		v := rs.Metadata[k]
 		if err := writeString(w, k); err != nil {
 			return fmt.Errorf("write metadata key: %w", err)
 		}
