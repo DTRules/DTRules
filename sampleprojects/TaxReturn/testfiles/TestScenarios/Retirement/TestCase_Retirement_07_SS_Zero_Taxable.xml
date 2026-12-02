@@ -25,8 +25,8 @@
    <!-- Income: $5,000 interest + $18,000 SS (0% taxable) -->
    <!-- Provisional Income: $14,000 ($5k + 50% of $18k) -->
    <!-- AGI: $5,000 (interest only, no SS included) -->
-   <!-- Standard Deduction: $15,000 -->
-   <!-- Taxable Income: $0 (deduction exceeds AGI) -->
+   <!-- Standard Deduction (2025, Single, 65+): $15,750 + $2,000 = $17,750; senior deduction $6,000 -->
+   <!-- Taxable Income: $0 (deductions exceed AGI) -->
    <expected_agi>5000</expected_agi>
    <expected_taxable_income>0</expected_taxable_income>
    <expected_ss_taxable>0</expected_ss_taxable>

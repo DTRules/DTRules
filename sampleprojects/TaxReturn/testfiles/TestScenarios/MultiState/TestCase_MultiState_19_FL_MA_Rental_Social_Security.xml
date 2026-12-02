@@ -23,14 +23,11 @@
         benefits $40,000; provisional income = 86,000 + 20,000 = 106,000, above the $34,000
         single threshold, so taxable benefits = min(0.85 x 40,000, 0.85 x (106,000 - 34,000)
         + 4,500) = min(34,000, 65,700) = $34,000; total income (Form 1040 line 9) = $120,000.
-        expected_agi is NOT asserted here: Calculate_SS_Taxability puts the whole $40,000
-        into gross_income and AGI and never removes the non-taxable $6,000 (a federal defect
-        outside #1201), so the rules would compute $126,000 and fail a law-derived figure.
-        The Massachusetts figure below does not depend on that defect: line 14e removes
-        whatever Social Security the federal total contains, so either way 14e = 56,000.
-        If the federal side is corrected and MA_Exemption_Ratio keeps subtracting the whole
-        benefit, 14e falls to 50,000, the ratio to 0.3750, and this scenario fails; that is
-        what it is for.
+        expected_agi asserts that $120,000. Before #1335 the rules put the whole $40,000 into
+        AGI ($126,000) and line 14e subtracted the whole benefit; since #1335 AGI carries the
+        taxable $34,000 and MA_Exemption_Ratio subtracts that, so 14e is still 56,000. Were
+        14e to subtract the whole benefit from the corrected total, it would fall to 50,000,
+        the ratio to 0.3750, and this scenario would fail; that is what it is for.
 
         Massachusetts, worked from the 2025 Form 1-NR/PY and its instructions
         (mass.gov/doc/2025-form-1-nrpy-instructions/download):
@@ -52,6 +49,7 @@
    <filing_status>Single</filing_status>
    <state>FL</state>
 
+   <expected_agi>120000</expected_agi>
    <expected_ma_nonresident_tax>1423.26</expected_ma_nonresident_tax>
 
    <state_periods>

@@ -27,10 +27,11 @@
    <!-- Income: $18,000 pension + $2,500 taxable SS -->
    <!-- Provisional Income: $30,000 -->
    <!-- AGI: $20,500 ($18,000 pension + $2,500 SS) -->
-   <!-- Standard Deduction: $15,000 + $1,950 (senior) = $16,950 -->
-   <!-- Taxable Income: $3,550 -->
+   <!-- Standard Deduction (2025, Single, 65+): $15,750 + $2,000 = $17,750 -->
+   <!-- Senior deduction (Schedule 1-A, line 13b): $6,000 (MAGI $20,500, under $75,000) -->
+   <!-- Taxable Income: 20,500 - 17,750 - 6,000, not below 0 = $0 (#1335) -->
    <expected_agi>20500</expected_agi>
-   <expected_taxable_income>3550</expected_taxable_income>
+   <expected_taxable_income>0</expected_taxable_income>
    <expected_ss_taxable>2500</expected_ss_taxable>
    <expected_provisional_income>30000</expected_provisional_income>
 

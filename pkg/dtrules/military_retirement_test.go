@@ -215,3 +215,34 @@ func TestIdahoRetirementBenefitsCapOrder(t *testing.T) {
 		t.Errorf("Idaho retirement benefits deduction $%.2f, Form 39R line 8f works out $28,216", got)
 	}
 }
+
+// TestMilitaryRetirementWithholdingIsPayment holds the tax withheld from
+// military retired pay (Form 1099-R box 4) to a payment on Form 1040 line 25b
+// (#1336). Military_07 lost its $4,800 when the duplicate retirement_income
+// entity that carried it was removed (#1330); it is now the taxpayer's
+// military_retirement_withholding, next to the pay it was withheld from.
+func TestMilitaryRetirementWithholdingIsPayment(t *testing.T) {
+	rs, xmlDir := loadTaxReturn(t)
+	path := filepath.Join(xmlDir, "..", "testfiles", "TestScenarios", "Military",
+		"TestCase_Military_07_Military_Retirement_State_Exemption.xml")
+	src, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"<w2_withholding>3200</w2_withholding>", "<military_retirement_withholding>4800</military_retirement_withholding>"} {
+		if strings.Count(string(src), want) != 1 {
+			t.Fatalf("Military_07 should carry %s once", want)
+		}
+	}
+	state := runScenarioForStateTaxCheck(t, rs, xmlDir, src)
+	paid, ok := resultDouble(state, "total_payments")
+	if !ok {
+		t.Fatal("no result entity on job.results")
+	}
+	if math.Abs(paid-8000) > 0.5 {
+		t.Errorf("total_payments = $%.2f, want $8,000 ($3,200 W-2 + $4,800 Form 1099-R withholding)", paid)
+	}
+	if lines := auditTrailLines(state); anyLineContains(lines, "FAIL:") {
+		t.Errorf("Military_07 should validate cleanly; audit trail:\n%s", strings.Join(lines, "\n"))
+	}
+}

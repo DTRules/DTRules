@@ -16,10 +16,20 @@
           Provisional income             = $30,000 + $12,000 = $42,000
           Single thresholds: $25k (50%), $34k (85%)
           Provisional > $34,000 → up to 85% taxable
-          Taxable SS ≈ min(85% × $24,000, 85% × ($42k - $34k) + 50% ×
-                            min(SS, $9k)) ≈ ~$15,300 (per worksheet)
-        Test asserts non-zero AGI / taxable_social_security; precise
-        worksheet result depends on the rules' implementation. -->
+          Pub. 915 Worksheet 1: line 10 = 42,000 - 25,000 = 17,000;
+          line 11 9,000; line 12 = 8,000; line 13 = 9,000; line 14 = 4,500;
+          line 15 = lesser of 12,000 and 4,500 = 4,500; line 16 = 85% x 8,000
+          = 6,800; line 17 = 11,300; line 18 = 85% x 24,000 = 20,400;
+          taxable benefits (line 6b) = $11,300.
+          AGI (line 11) = 30,000 + 11,300 = $41,300 (#1335).
+          Standard deduction (Single, 65+, born 1955) 15,750 + 2,000 = $17,750;
+          senior deduction (line 13b) $6,000, MAGI under $75,000.
+          Taxable income = 41,300 - 17,750 - 6,000 = $17,550.
+          Tax (2025 Single): 10% x 11,925 = 1,192.50 + 12% x 5,625 = 675.00
+          = $1,867.50. -->
+   <expected_agi>41300</expected_agi>
+   <expected_taxable_income>17550</expected_taxable_income>
+   <expected_total_tax>1867.50</expected_total_tax>
 
    <id>1</id>
    <tax_year>2025</tax_year>

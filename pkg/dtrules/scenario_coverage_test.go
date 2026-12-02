@@ -52,7 +52,12 @@ const (
 	// takes Utah's credits: 345 + 14. The #1334 review adds MultiState 20 and
 	// 21 (Florida residents with Virginia and Georgia wages and a military
 	// pension), both clean: 359 + 2.
-	scenariosCleanFloor = 361
+	// #1335 puts only the Pub. 915 taxable part of Social Security in AGI and
+	// takes the senior deduction after AGI with its 6% phase-out; #1336 works
+	// Military_07 from its inputs. Clean: Military_07, OBBBA_11, ID_02,
+	// ME_Senior, Retirement_07/08/09. OBBBA_06 now states its lawful AGI and
+	// fails it until #1345 takes the tips deduction after AGI: 361 + 7 - 1.
+	scenariosCleanFloor = 367
 	scenariosRunFloor   = 525
 )
 

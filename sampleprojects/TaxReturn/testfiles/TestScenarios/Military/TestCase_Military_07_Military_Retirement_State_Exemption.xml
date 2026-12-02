@@ -26,14 +26,27 @@
    <city>Fayetteville</city>
    <has_state_income_tax>true</has_state_income_tax>
 
-   <!-- Expected values for validation -->
-   <!-- Military retirement: $42,000 (federally taxable) -->
-   <!-- Social Security: $28,000 (partially taxable federally) -->
-   <!-- Spouse W-2: $30,000 -->
-   <!-- Federal AGI includes retirement + portion of SS + W-2 -->
-   <!-- NC state: Military retirement typically exempt (verify state rules) -->
-   <expected_agi>72000</expected_agi>
-   <expected_taxable_income>42000</expected_taxable_income>
+   <!-- Expected values, worked from the inputs below and the 2025 law (#1336):
+        Line 1a wages (spouse W-2) $30,000; line 5b military retired pay $42,000 (taxable: IRC
+          61(a)(10); Pub. 525). VA disability compensation $12,000 is excluded (IRC 104(a)(4)).
+        Social Security benefits (line 6a, income entity 2) $28,000.
+        Pub. 915 Worksheet 1 (MFJ): line 2 = 14,000; line 3 = 72,000; line 8 provisional income
+          86,000; line 10 = 86,000 - 32,000 = 54,000; line 11 12,000; line 12 = 42,000;
+          line 13 = 12,000; line 14 = 6,000; line 15 lesser of 14,000 and 6,000 = 6,000;
+          line 16 = 85% x 42,000 = 35,700; line 17 = 41,700; line 18 = 85% x 28,000 = 23,800;
+          taxable benefits (line 6b) = $23,800.
+        AGI (line 11): 72,000 + 23,800 = $95,800.
+        Standard deduction (MFJ; born 1963 and 1965, neither 65): $31,500; no senior deduction.
+        Taxable income: 95,800 - 31,500 = $64,300.
+        Tax (2025 MFJ): 10% x 23,850 = 2,385 + 12% x 40,450 = 4,854 = $7,239. No credits.
+        Payments: W-2 withholding 3,200 + 1099-R withholding on the retired pay 4,800
+          + estimated payments 1,500 = $9,500. Refund 9,500 - 7,239 = $2,261. expected_refund is
+          not asserted, and the rules do not yet read a taxpayer's estimated_payments.
+        The North Carolina figure is not asserted here. -->
+   <expected_agi>95800</expected_agi>
+   <expected_taxable_income>64300</expected_taxable_income>
+   <expected_total_tax>7239</expected_total_tax>
+   <expected_refund>2261</expected_refund>
 
    <!-- Taxpayers -->
    <taxpayers>
@@ -46,6 +59,7 @@
          <occupation>Retired Military (26 years service)</occupation>
          <is_military>false</is_military>
          <military_retirement_pay>42000</military_retirement_pay>
+         <military_retirement_withholding>4800</military_retirement_withholding>
          <va_disability_compensation>12000</va_disability_compensation>
          <social_security_benefits>28000</social_security_benefits>
          <is_self_employed>false</is_self_employed>
@@ -76,7 +90,8 @@
    <incomes>
       <!-- The military pension is the taxpayer's military_retirement_pay above, which the rules
            read since #1330 (Process_Military_Retirement). It was also listed here as a
-           retirement_income entity; stated twice it was counted twice (#1330 review). -->
+           retirement_income entity; stated twice it was counted twice (#1330 review). Its $4,800
+           of withholding is the taxpayer's military_retirement_withholding above (#1336). -->
       <income id="2">
          <id>2</id>
          <taxpayer_id>1</taxpayer_id>

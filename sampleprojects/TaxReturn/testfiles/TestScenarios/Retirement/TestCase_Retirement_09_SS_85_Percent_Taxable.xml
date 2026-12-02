@@ -34,10 +34,11 @@
    <!-- Income: $35,000 pension + $8,000 dividends + $24,900 taxable SS -->
    <!-- Provisional Income: $58,000 -->
    <!-- AGI: $67,900 -->
-   <!-- Standard Deduction: $15,000 + $1,950 (senior) = $16,950 -->
-   <!-- Taxable Income: $50,950 -->
+   <!-- Standard Deduction (2025, Single, 65+): $15,750 + $2,000 = $17,750 -->
+   <!-- Senior deduction (Schedule 1-A, line 13b): $6,000 (MAGI $67,900, under $75,000) -->
+   <!-- Taxable Income: 67,900 - 17,750 - 6,000 = $44,150 (#1335) -->
    <expected_agi>67900</expected_agi>
-   <expected_taxable_income>50950</expected_taxable_income>
+   <expected_taxable_income>44150</expected_taxable_income>
    <expected_ss_taxable>24900</expected_ss_taxable>
    <expected_provisional_income>58000</expected_provisional_income>
 

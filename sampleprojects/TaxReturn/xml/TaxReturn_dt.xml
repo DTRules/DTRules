@@ -7,7 +7,7 @@
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>1</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Compute_Tax_Return</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -235,7 +235,7 @@ otherwise
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>2</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Normalize_Filing_Status</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -358,7 +358,7 @@ job.filing_status "Single" s==i job.filing_status "S" s==i or
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>3</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Normalize_Dependent_Relationship</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -409,7 +409,7 @@ dependent.relationship "child" s==i dependent.relationship "son" s==i or depende
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>4</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Gross_Income</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -656,7 +656,7 @@ result.gross_income result.total_adjustments f- cvd /result.agi xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>5</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_W2_Income</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -760,7 +760,7 @@ taxpayer.tip_income cvd result.total_tip_income f+ /result.total_tip_income xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>6</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Self_Employment</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -856,7 +856,7 @@ taxpayer.se_gross_income taxpayer.se_expenses f- cvd /taxpayer.se_net_profit xde
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>7</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_SE_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -916,7 +916,7 @@ taxpayer.se_net_profit constants.se_income_multiplier fmul cvd /result.se_base x
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>8</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Vehicle_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1007,7 +1007,7 @@ vehicle.actual_expenses vehicle.vehicle_depreciation f+ vehicle.business_use_per
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>9</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Rental_Income</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1125,7 +1125,7 @@ property.rental_net_income cvd result.total_rental_income f+ /result.total_renta
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>10</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Other_Income</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1153,7 +1153,16 @@ dup job.incomes forall pop
 <condition_postfix>
 income.gross_amount 0 f&gt; { pop income.type "w2_wages" streq not } over if { pop income.type "w2" streq not } over if { pop income.type "self_employment" streq not } over if
 </condition_postfix>
-<columns>YN</columns>
+<columns>YYN</columns>
+</condition_details>
+<condition_details>
+<condition_number>2</condition_number>
+<condition_comment>Social Security benefits (Form SSA-1099): only the Pub. 915 taxable part is income, so they join result.total_social_security, not other income (#1335)</condition_comment>
+<condition_dsl>income.type is equal to "social_security"</condition_dsl>
+<condition_postfix>
+income.type "social_security" streq
+</condition_postfix>
+<columns>NY-</columns>
 </condition_details>
 </conditions>
 <actions>
@@ -1164,22 +1173,35 @@ income.gross_amount 0 f&gt; { pop income.type "w2_wages" streq not } over if { p
 <action_postfix>
 income.gross_amount cvd result.total_other_income f+ /result.total_other_income xdef
 </action_postfix>
-<columns>X-</columns>
+<columns>X--</columns>
 </action_details>
 <action_details>
 <action_number>2</action_number>
-<action_comment>Track withholding</action_comment>
+<action_comment>Add benefits to the Social Security total that Calculate_SS_Taxability works from</action_comment>
+<action_dsl>add income.gross_amount to result.total_social_security</action_dsl>
+<action_postfix>
+income.gross_amount cvd result.total_social_security f+ /result.total_social_security xdef
+</action_postfix>
+<columns>-X-</columns>
+</action_details>
+<action_details>
+<action_number>3</action_number>
+<action_comment>Track withholding (SSA-1099 box 6 voluntary withholding included)</action_comment>
 <action_dsl>add income.tax_withheld to result.total_payments</action_dsl>
 <action_postfix>
 income.tax_withheld cvd result.total_payments f+ /result.total_payments xdef
 </action_postfix>
-<columns>X-</columns>
+<columns>XX-</columns>
 </action_details>
 </actions>
 <policy_statements>
 <policy_statement column="1">
 <policy_description>Other income recorded per Form 1040</policy_description>
 <policy_statement_postfix>"Other income recorded per Form 1040"</policy_statement_postfix>
+</policy_statement>
+<policy_statement column="2">
+<policy_description>Social Security benefits recorded for Pub. 915 Worksheet 1</policy_description>
+<policy_statement_postfix>"Social Security benefits recorded for Pub. 915 Worksheet 1"</policy_statement_postfix>
 </policy_statement>
 </policy_statements>
 </decision_table>
@@ -1190,7 +1212,7 @@ income.tax_withheld cvd result.total_payments f+ /result.total_payments xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>11</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Military_Retirement</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1231,6 +1253,15 @@ taxpayer.military_retirement_pay cvd result.military_retirement_income f+ /resul
 </action_postfix>
 <columns>X-</columns>
 </action_details>
+<action_details>
+<action_number>2</action_number>
+<action_comment>Tax withheld from the retired pay (Form 1099-R box 4) is a payment: Form 1040 line 25b</action_comment>
+<action_dsl>add taxpayer.military_retirement_withholding to result.total_payments</action_dsl>
+<action_postfix>
+taxpayer.military_retirement_withholding cvd result.total_payments f+ /result.total_payments xdef
+</action_postfix>
+<columns>X-</columns>
+</action_details>
 </actions>
 <policy_statements>
 <policy_statement column="1">
@@ -1250,7 +1281,7 @@ taxpayer.military_retirement_pay cvd result.military_retirement_income f+ /resul
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>12</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_AGI_Adjustments</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1310,7 +1341,7 @@ taxpayer.se_tax_deduction cvd result.total_adjustments f+ /result.total_adjustme
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>13</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Deductions</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1383,7 +1414,7 @@ result.standard_deduction cvd /result.total_deduction xdef "standard" cvs /resul
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>14</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Standard_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1511,7 +1542,7 @@ constants.additional_std_deduction_single result.senior_std_count fmul cvd resul
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>15</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Itemized_Deductions</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1614,7 +1645,7 @@ perform when called
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>16</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Sum_Taxpayer_Medical_Expenses</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1665,7 +1696,7 @@ taxpayer.medical_expenses cvd result.total_medical_expenses f+ /result.total_med
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>17</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_SALT_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1728,7 +1759,7 @@ result.total_salt_collected cvd /result.salt_deduction xdef result.total_itemize
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>18</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Effective_SALT_Cap</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1797,7 +1828,7 @@ salt_cap result.agi salt_phaseout_start f- salt_phaseout_rate fmul f- salt_reduc
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>19</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Sum_Primary_Residence_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1855,7 +1886,7 @@ property.property_taxes cvd result.total_salt_collected f+ /result.total_salt_co
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>20</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Sum_SALT_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1913,7 +1944,7 @@ deduction.amount cvd result.total_salt_collected f+ /result.total_salt_collected
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>21</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Mortgage_Interest</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -1995,7 +2026,7 @@ property.mortgage_interest mortgage_limit_post_tcja property.mortgage_balance fd
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>22</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Filter_Primary_Residence</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -2044,7 +2075,7 @@ property.type "primary_residence" streq
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>23</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Charitable_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -2100,7 +2131,7 @@ deduction.amount cvd result.total_itemized f+ /result.total_itemized xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>24</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Filter_Charity_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -2149,7 +2180,7 @@ deduction.allowed_amount cvd result.total_itemized f+ /result.total_itemized xde
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>25</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Noncash_Charitable</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -2214,7 +2245,7 @@ result.total_noncash_charitable cvd result.total_itemized f+ /result.total_itemi
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>26</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Noncash_Contribution</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -2309,7 +2340,7 @@ noncash_contribution.fair_market_value cvd /noncash_contribution.deduction_amoun
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>27</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Taxable_Income</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -2343,10 +2374,19 @@ perform when called
 </action_details>
 <action_details>
 <action_number>2</action_number>
-<action_comment>Calculate taxable income (floor at zero per IRC 63); set result.taxable_income = the maximum of (result.agi - result.total_deduction - result.qbi_deduction) and 0</action_comment>
-<action_dsl>set result.taxable_income = the maximum of (result.agi - result.total_deduction - result.qbi_deduction) and 0</action_dsl>
+<action_comment>Enhanced deduction for seniors (2025 Schedule 1-A Part V, Form 1040 line 13b): needs final AGI, which includes the taxable Social Security, as its MAGI</action_comment>
+<action_dsl>perform Calculate_Senior_Deduction</action_dsl>
 <action_postfix>
-result.agi result.total_deduction f- result.qbi_deduction f- 0 fmax cvd /result.taxable_income xdef
+/Calculate_Senior_Deduction performtable
+</action_postfix>
+<columns>X</columns>
+</action_details>
+<action_details>
+<action_number>3</action_number>
+<action_comment>Calculate taxable income (floor at zero per IRC 63): Form 1040 line 15 = line 11 less lines 12e, 13a and 13b (the senior deduction)</action_comment>
+<action_dsl>set result.taxable_income = the maximum of (result.agi - result.total_deduction - result.qbi_deduction - result.senior_deduction) and 0</action_dsl>
+<action_postfix>
+result.agi result.total_deduction f- result.qbi_deduction f- result.senior_deduction f- 0 fmax cvd /result.taxable_income xdef
 </action_postfix>
 <columns>X</columns>
 </action_details>
@@ -2365,7 +2405,7 @@ result.agi result.total_deduction f- result.qbi_deduction f- 0 fmax cvd /result.
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>28</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_QBI_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -2425,7 +2465,7 @@ result.total_se_income qbi_rate fmul cvd /result.qbi_deduction xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>29</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Tax_Liability</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -2537,7 +2577,7 @@ result.regular_tax result.capital_gains_tax f+ result.se_tax f+ result.niit_tax 
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>30</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Apply_Tax_Brackets</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -2633,7 +2673,7 @@ job.filing_status "MFS" streq
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>31</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Apply_Tax_Brackets_MFJ</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -2774,7 +2814,7 @@ bracket_1_mfj bracket_1_rate fmul bracket_2_mfj bracket_1_mfj f- bracket_2_rate 
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>32</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Apply_Tax_Brackets_Single</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -2915,7 +2955,7 @@ bracket_1_single bracket_1_rate fmul bracket_2_single bracket_1_single f- bracke
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>33</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_CDCC</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -3015,7 +3055,7 @@ result.total_care_expenses result.cdcc_expense_limit fmin cvd /result.cdcc_allow
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>34</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Count_CDCC_Qualifying_Person</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -3093,7 +3133,7 @@ false cvb /dependent.qualifies_for_cdcc xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>35</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Savers_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -3341,7 +3381,7 @@ constants.savers_max_contribution_single cvd /result.savers_contribution_cap xde
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>36</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Sum_Savers_Contribution</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -3388,7 +3428,7 @@ result.total_savers_contribution taxpayer.traditional_ira_contribution taxpayer.
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>37</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Energy_Credits</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -3460,7 +3500,7 @@ result.total_credits 0 f&gt;
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>38</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Energy_Credit_Per_Improvement</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -3520,7 +3560,7 @@ improvement.cost 0.30 fmul cvd result.energy_efficiency_credit f+ /result.energy
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>39</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Passive_Activity_Loss</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -3638,7 +3678,7 @@ result.suspended_passive_loss cvd result.gross_income f+ /result.gross_income xd
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>40</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Sum_Rental_Loss</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -3698,7 +3738,7 @@ property.rental_net_income cvd result.other_rental_net f+ /result.other_rental_n
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>41</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_AMT</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -3787,7 +3827,7 @@ result.amti amt_phaseout_single f- 0.25 fmul 0 fmax cvd /result.amt_exemption_re
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>42</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Credits</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -3980,7 +4020,7 @@ result.total_ctc result.total_odc f+ result.education_credit f+ result.total_aot
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>43</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_CTC_Phase_Out</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -4119,7 +4159,7 @@ result.ctc_before_phaseout cvd /result.ctc_after_phaseout xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>44</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Child_Tax_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -4219,7 +4259,7 @@ constants.odc_amount cvd result.total_odc f+ /result.total_odc xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>45</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Premium_Tax_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -4335,7 +4375,7 @@ job.advance_ptc_received cvd /result.ptc_repayment xdef 0 cvd /result.premium_ta
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>46</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_EITC</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -4528,7 +4568,7 @@ eitc_max_0_children result.agi eitc_threshold_mfj_0 f- 0.0765 fmul f- 0 fmax cvd
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>47</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Education_Credits</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -4577,7 +4617,7 @@ perform when called
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>48</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Education_Credit_Per_Dependent</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -4710,7 +4750,7 @@ dependent.qualified_expenses 0.20 fmul llc_max fmin cvd /dependent.education_cre
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>49</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Final_Balance</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -4808,7 +4848,7 @@ result.total_tax result.total_payments f- cvd /result.refund_or_owed xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>50</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Validate_Results</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -4866,7 +4906,7 @@ job.expected_agi isnull not
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>51</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Validate_AGI</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -4926,7 +4966,7 @@ result.agi job.expected_agi f- fabs 1.0 f&lt;=
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>52</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Validate_Total_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -4986,7 +5026,7 @@ result.total_tax job.expected_total_tax f- fabs 1.0 f&lt;=
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>53</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Validate_Summary</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5037,7 +5077,7 @@ result.validation_passed true beq
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>54</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Validate_Reciprocity</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5131,7 +5171,7 @@ state_tax_result.state_source_income job.expected_nonresident_source_income f- f
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>55</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Validate_State_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5200,7 +5240,7 @@ true cvb /result.state_tax_entry_found xdef "  FAIL: State tax mismatch (" state
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>56</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Kiddie_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5249,7 +5289,7 @@ otherwise
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>57</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Kiddie_Tax_For_Dependent</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5354,7 +5394,7 @@ false cvb /dependent.subject_to_kiddie_tax xdef 0.0 cvd /dependent.kiddie_tax_am
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>58</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Validate_Taxable_Income</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5414,7 +5454,7 @@ result.taxable_income job.expected_taxable_income f- fabs 1.0 f&lt;=
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>59</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_DC_Homebuyer_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5477,7 +5517,7 @@ job.dc_home_purchase_price 0 f&gt;
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>60</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Energy_Appliance_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5535,7 +5575,7 @@ taxpayer.energy_efficient_appliances_produced 0 &gt;
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>61</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Schedule_H</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5593,7 +5633,7 @@ job.household_employees length 0 &gt;
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>62</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Schedule_H_Per_Employee</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5671,7 +5711,7 @@ household_employee.cash_wages constants.futa_rate fmul result.schedule_h_tax swa
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>63</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_General_Business_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5729,7 +5769,7 @@ result.general_business_credit_total result.gbc_available_limit fmin cvd /result
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>64</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Filter_Self_Employed_Taxpayer</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5778,7 +5818,7 @@ taxpayer.is_self_employed true beq
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>65</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Filter_Taxpayer_Vehicle</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5827,7 +5867,7 @@ vehicle.taxpayer_id taxpayer.id ==
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>66</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Count_EITC_Qualifying_Child</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5903,7 +5943,7 @@ dependent.months_lived_with 6 &gt;
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>67</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Mortgage_Interest_For_Property</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5954,7 +5994,7 @@ property.mortgage_interest cvd result.total_itemized f+ /result.total_itemized x
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>68</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_OBBBA_Deductions</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -5966,9 +6006,9 @@ property.mortgage_interest cvd result.total_itemized f+ /result.total_itemized x
 <contexts></contexts>
 <initial_actions>
 <initial_action>
-<initial_action_dsl>set result.tips_deduction = 0, set result.overtime_deduction = 0, set result.senior_deduction = 0</initial_action_dsl>
+<initial_action_dsl>set result.tips_deduction = 0, set result.overtime_deduction = 0</initial_action_dsl>
 <initial_action_postfix>
-0 cvd /result.tips_deduction xdef 0 cvd /result.overtime_deduction xdef 0 cvd /result.senior_deduction xdef
+0 cvd /result.tips_deduction xdef 0 cvd /result.overtime_deduction xdef
 </initial_action_postfix>
 </initial_action>
 </initial_actions>
@@ -6004,19 +6044,10 @@ perform when called
 </action_details>
 <action_details>
 <action_number>3</action_number>
-<action_comment>Calculate Senior Additional deduction</action_comment>
-<action_dsl>perform Calculate_Senior_Deduction</action_dsl>
+<action_comment>Tips and overtime only. The senior deduction is taken after AGI (Form 1040 line 13b) by Calculate_Taxable_Income (#1335)</action_comment>
+<action_dsl>set result.total_obbba_deductions = result.tips_deduction + result.overtime_deduction</action_dsl>
 <action_postfix>
-/Calculate_Senior_Deduction performtable
-</action_postfix>
-<columns>X</columns>
-</action_details>
-<action_details>
-<action_number>4</action_number>
-<action_comment>Sum total OBBBA deductions</action_comment>
-<action_dsl>set result.total_obbba_deductions = result.tips_deduction + result.overtime_deduction + result.senior_deduction</action_dsl>
-<action_postfix>
-result.tips_deduction result.overtime_deduction f+ result.senior_deduction f+ cvd /result.total_obbba_deductions xdef
+result.tips_deduction result.overtime_deduction f+ cvd /result.total_obbba_deductions xdef
 </action_postfix>
 <columns>X</columns>
 </action_details>
@@ -6030,7 +6061,7 @@ result.tips_deduction result.overtime_deduction f+ result.senior_deduction f+ cv
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>69</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Tips_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -6138,7 +6169,7 @@ result.total_tip_income constants.tips_deduction_max fmin cvd /result.tips_deduc
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>70</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Overtime_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -6255,7 +6286,7 @@ result.total_overtime_income constants.overtime_deduction_max_single fmin cvd /r
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>71</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Senior_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -6269,90 +6300,77 @@ result.total_overtime_income constants.overtime_deduction_max_single fmin cvd /r
 <conditions>
 <condition_details>
 <condition_number>1</condition_number>
-<condition_comment>Has seniors</condition_comment>
+<condition_comment>At least one taxpayer 65 or older (Schedule 1-A lines 41-42)</condition_comment>
 <condition_dsl>result.senior_count &gt; 0</condition_dsl>
 <condition_postfix>
 result.senior_count 0 &gt;
 </condition_postfix>
-<columns>YYYYN</columns>
+<columns>YYYN</columns>
 </condition_details>
 <condition_details>
 <condition_number>2</condition_number>
-<condition_comment>Married Filing Jointly</condition_comment>
+<condition_comment>Married filing separately: no deduction; a married taxpayer must file jointly to take it (Schedule 1-A instructions, Part V)</condition_comment>
+<condition_dsl>job.filing_status is equal to "MFS"</condition_dsl>
+<condition_postfix>
+job.filing_status "MFS" streq
+</condition_postfix>
+<columns>YNN-</columns>
+</condition_details>
+<condition_details>
+<condition_number>3</condition_number>
+<condition_comment>Joint return: $150,000 phase-out threshold</condition_comment>
 <condition_dsl>job.filing_status is equal to "MFJ"</condition_dsl>
 <condition_postfix>
 job.filing_status "MFJ" streq
 </condition_postfix>
-<columns>YYNN-</columns>
-</condition_details>
-<condition_details>
-<condition_number>3</condition_number>
-<condition_comment>MFJ income below phase-out threshold ($150k); gross income below MFJ senior phase-out threshold</condition_comment>
-<condition_dsl>result.gross_income &lt; constants.senior_phaseout_joint</condition_dsl>
-<condition_postfix>
-result.gross_income constants.senior_phaseout_joint f&lt;
-</condition_postfix>
-<columns>YN---</columns>
-</condition_details>
-<condition_details>
-<condition_number>4</condition_number>
-<condition_comment>Single income below phase-out threshold ($75k); gross income below Single senior phase-out threshold</condition_comment>
-<condition_dsl>result.gross_income &lt; constants.senior_phaseout_single</condition_dsl>
-<condition_postfix>
-result.gross_income constants.senior_phaseout_single f&lt;
-</condition_postfix>
-<columns>--YN-</columns>
+<columns>-YN-</columns>
 </condition_details>
 </conditions>
 <actions>
 <action_details>
 <action_number>1</action_number>
-<action_comment>Full senior deduction (below phase-out)</action_comment>
-<action_dsl>set result.senior_deduction = result.senior_count * constants.senior_deduction_amount</action_dsl>
+<action_comment>Joint return: each $6,000 less 6% of MAGI (AGI; no foreign exclusions are modelled) over $150,000, not below 0 (Schedule 1-A lines 37-41)</action_comment>
+<action_dsl>set result.senior_deduction = result.senior_count * (the maximum of (constants.senior_deduction_amount - (the maximum of (result.agi - constants.senior_phaseout_joint) and 0.0) * constants.senior_phaseout_rate) and 0.0)</action_dsl>
 <action_postfix>
-result.senior_count constants.senior_deduction_amount fmul cvd /result.senior_deduction xdef
+result.senior_count constants.senior_deduction_amount result.agi constants.senior_phaseout_joint f- 0.0 fmax constants.senior_phaseout_rate fmul f- 0.0 fmax fmul cvd /result.senior_deduction xdef
 </action_postfix>
-<columns>X-X--</columns>
+<columns>-X--</columns>
 </action_details>
 <action_details>
 <action_number>2</action_number>
-<action_comment>Senior deduction phased out (high income)</action_comment>
-<action_dsl>set result.senior_deduction = 0</action_dsl>
+<action_comment>Single, HOH or QSS: $6,000 less 6% of MAGI over $75,000, not below 0</action_comment>
+<action_dsl>set result.senior_deduction = result.senior_count * (the maximum of (constants.senior_deduction_amount - (the maximum of (result.agi - constants.senior_phaseout_single) and 0.0) * constants.senior_phaseout_rate) and 0.0)</action_dsl>
 <action_postfix>
-0 cvd /result.senior_deduction xdef
+result.senior_count constants.senior_deduction_amount result.agi constants.senior_phaseout_single f- 0.0 fmax constants.senior_phaseout_rate fmul f- 0.0 fmax fmul cvd /result.senior_deduction xdef
 </action_postfix>
-<columns>-X-X-</columns>
+<columns>--X-</columns>
 </action_details>
 <action_details>
 <action_number>3</action_number>
-<action_comment>No seniors</action_comment>
+<action_comment>No senior, or a separate return: no deduction</action_comment>
 <action_dsl>set result.senior_deduction = 0</action_dsl>
 <action_postfix>
 0 cvd /result.senior_deduction xdef
 </action_postfix>
-<columns>----X</columns>
+<columns>X--X</columns>
 </action_details>
 </actions>
 <policy_statements>
 <policy_statement column="1">
-<policy_description>Senior deduction granted (MFJ below $150k) per OBBBA 2025</policy_description>
-<policy_statement_postfix>"Senior deduction granted (MFJ below $150k) per OBBBA 2025"</policy_statement_postfix>
+<policy_description>No senior deduction on a married-filing-separately return</policy_description>
+<policy_statement_postfix>"No senior deduction on a married-filing-separately return"</policy_statement_postfix>
 </policy_statement>
 <policy_statement column="2">
-<policy_description>Senior deduction phased out (MFJ above $150k)</policy_description>
-<policy_statement_postfix>"Senior deduction phased out (MFJ above $150k)"</policy_statement_postfix>
+<policy_description>Senior deduction {result.senior_deduction} for {result.senior_count} taxpayer(s) 65 or older, joint return (Form 1040 line 13b)</policy_description>
+<policy_statement_postfix>"Senior deduction " result.senior_deduction cvs strconcat " for " strconcat result.senior_count cvs strconcat " taxpayer(s) 65 or older, joint return (Form 1040 line 13b)" strconcat</policy_statement_postfix>
 </policy_statement>
 <policy_statement column="3">
-<policy_description>Senior deduction granted (Single below $75k) per OBBBA 2025</policy_description>
-<policy_statement_postfix>"Senior deduction granted (Single below $75k) per OBBBA 2025"</policy_statement_postfix>
+<policy_description>Senior deduction {result.senior_deduction} for {result.senior_count} taxpayer(s) 65 or older (Form 1040 line 13b)</policy_description>
+<policy_statement_postfix>"Senior deduction " result.senior_deduction cvs strconcat " for " strconcat result.senior_count cvs strconcat " taxpayer(s) 65 or older (Form 1040 line 13b)" strconcat</policy_statement_postfix>
 </policy_statement>
 <policy_statement column="4">
-<policy_description>Senior deduction phased out (Single above $75k)</policy_description>
-<policy_statement_postfix>"Senior deduction phased out (Single above $75k)"</policy_statement_postfix>
-</policy_statement>
-<policy_statement column="5">
-<policy_description>No senior deduction - no qualifying seniors</policy_description>
-<policy_statement_postfix>"No senior deduction - no qualifying seniors"</policy_statement_postfix>
+<policy_description>No taxpayer 65 or older</policy_description>
+<policy_statement_postfix>"No taxpayer 65 or older"</policy_statement_postfix>
 </policy_statement>
 </policy_statements>
 </decision_table>
@@ -6363,7 +6381,7 @@ result.senior_count constants.senior_deduction_amount fmul cvd /result.senior_de
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>72</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_SS_Taxability</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -6375,143 +6393,97 @@ result.senior_count constants.senior_deduction_amount fmul cvd /result.senior_de
 <contexts></contexts>
 <initial_actions>
 <initial_action>
-<initial_action_dsl>set result.total_social_security = sum of social_security_income in job.taxpayers; add result.total_social_security to result.gross_income; add result.total_social_security to result.agi; set result.provisional_income = result.agi + (result.total_social_security * 0.5)</initial_action_dsl>
+<initial_action_dsl>set result.total_social_security = result.total_social_security + (sum of social_security_income in job.taxpayers)</initial_action_dsl>
 <initial_action_postfix>
-0.0 { social_security_income f+ } job.taxpayers forall cvd /result.total_social_security xdef result.total_social_security cvd result.gross_income f+ /result.gross_income xdef result.total_social_security cvd result.agi f+ /result.agi xdef result.agi result.total_social_security 0.5 fmul f+ cvd /result.provisional_income xdef
+result.total_social_security 0.0 { social_security_income f+ } job.taxpayers forall f+ cvd /result.total_social_security xdef
+</initial_action_postfix>
+</initial_action>
+<initial_action>
+<initial_action_dsl>set result.provisional_income = result.agi + result.total_obbba_deductions + result.student_loan_deduction + result.total_social_security * 0.5</initial_action_dsl>
+<initial_action_postfix>
+result.agi result.total_obbba_deductions f+ result.student_loan_deduction f+ result.total_social_security 0.5 fmul f+ cvd /result.provisional_income xdef
 </initial_action_postfix>
 </initial_action>
 </initial_actions>
 <conditions>
 <condition_details>
 <condition_number>1</condition_number>
-<condition_comment>Has Social Security income</condition_comment>
+<condition_comment>Has Social Security benefits (Form SSA-1099 box 5): the taxpayer field plus any income entity of type social_security</condition_comment>
 <condition_dsl>result.total_social_security &gt; 0</condition_dsl>
 <condition_postfix>
 result.total_social_security 0 f&gt;
 </condition_postfix>
-<columns>YYYYYYN</columns>
+<columns>YYN</columns>
 </condition_details>
 <condition_details>
 <condition_number>2</condition_number>
-<condition_comment>Married Filing Jointly</condition_comment>
+<condition_comment>Married Filing Jointly: base amount $32,000, adjusted base amount $44,000 (Pub. 915 Worksheet 1 lines 9 and 11)</condition_comment>
 <condition_dsl>job.filing_status is equal to "MFJ"</condition_dsl>
 <condition_postfix>
 job.filing_status "MFJ" streq
 </condition_postfix>
-<columns>YYYNNN-</columns>
-</condition_details>
-<condition_details>
-<condition_number>3</condition_number>
-<condition_comment>MFJ provisional income at or below base amount ($32k); provisional_income at or below MFJ base amount</condition_comment>
-<condition_dsl>result.provisional_income &lt;= ss_base_amount_mfj</condition_dsl>
-<condition_postfix>
-result.provisional_income ss_base_amount_mfj f&lt;=
-</condition_postfix>
-<columns>YNN----</columns>
-</condition_details>
-<condition_details>
-<condition_number>4</condition_number>
-<condition_comment>MFJ provisional income at or below additional amount ($44k); provisional_income at or below MFJ additional amount</condition_comment>
-<condition_dsl>result.provisional_income &lt;= ss_additional_amount_mfj</condition_dsl>
-<condition_postfix>
-result.provisional_income ss_additional_amount_mfj f&lt;=
-</condition_postfix>
-<columns>-YN----</columns>
-</condition_details>
-<condition_details>
-<condition_number>5</condition_number>
-<condition_comment>Single provisional income at or below base amount ($25k); provisional_income at or below Single base amount</condition_comment>
-<condition_dsl>result.provisional_income &lt;= ss_base_amount_single</condition_dsl>
-<condition_postfix>
-result.provisional_income ss_base_amount_single f&lt;=
-</condition_postfix>
-<columns>---YNN-</columns>
-</condition_details>
-<condition_details>
-<condition_number>6</condition_number>
-<condition_comment>Single provisional income at or below additional amount ($34k); provisional_income at or below Single additional amount</condition_comment>
-<condition_dsl>result.provisional_income &lt;= ss_additional_amount_single</condition_dsl>
-<condition_postfix>
-result.provisional_income ss_additional_amount_single f&lt;=
-</condition_postfix>
-<columns>----YN-</columns>
+<columns>YN-</columns>
 </condition_details>
 </conditions>
 <actions>
 <action_details>
 <action_number>1</action_number>
-<action_comment>0% SS taxable - below base amount</action_comment>
-<action_dsl>set result.taxable_social_security = 0</action_dsl>
+<action_comment>Pub. 915 Worksheet 1 lines 10-12, MFJ</action_comment>
+<action_dsl>set result.ss_excess_over_base = the maximum of (result.provisional_income - ss_base_amount_mfj) and 0.0; set result.ss_base_tier_width = ss_additional_amount_mfj - ss_base_amount_mfj; set result.ss_excess_over_adjusted_base = the maximum of (result.provisional_income - ss_additional_amount_mfj) and 0.0</action_dsl>
 <action_postfix>
-0 cvd /result.taxable_social_security xdef
+result.provisional_income ss_base_amount_mfj f- 0.0 fmax cvd /result.ss_excess_over_base xdef ss_additional_amount_mfj ss_base_amount_mfj f- cvd /result.ss_base_tier_width xdef result.provisional_income ss_additional_amount_mfj f- 0.0 fmax cvd /result.ss_excess_over_adjusted_base xdef
 </action_postfix>
-<columns>X--X---</columns>
+<columns>X--</columns>
 </action_details>
 <action_details>
 <action_number>2</action_number>
-<action_comment>Up to 50% SS taxable MFJ - between base and additional; 50% SS taxable per Pub 915 Worksheet 1 (MFJ thresholds)</action_comment>
-<action_dsl>set result.taxable_social_security = the minimum of (result.provisional_income - ss_base_amount_mfj) * 0.5 and result.total_social_security * 0.5</action_dsl>
+<action_comment>Pub. 915 Worksheet 1 lines 10-12, every other filing status ($25,000 base, $34,000 adjusted base)</action_comment>
+<action_dsl>set result.ss_excess_over_base = the maximum of (result.provisional_income - ss_base_amount_single) and 0.0; set result.ss_base_tier_width = ss_additional_amount_single - ss_base_amount_single; set result.ss_excess_over_adjusted_base = the maximum of (result.provisional_income - ss_additional_amount_single) and 0.0</action_dsl>
 <action_postfix>
-result.provisional_income ss_base_amount_mfj f- 0.5 fmul result.total_social_security 0.5 fmul fmin cvd /result.taxable_social_security xdef
+result.provisional_income ss_base_amount_single f- 0.0 fmax cvd /result.ss_excess_over_base xdef ss_additional_amount_single ss_base_amount_single f- cvd /result.ss_base_tier_width xdef result.provisional_income ss_additional_amount_single f- 0.0 fmax cvd /result.ss_excess_over_adjusted_base xdef
 </action_postfix>
-<columns>-X-----</columns>
+<columns>-X-</columns>
 </action_details>
 <action_details>
 <action_number>3</action_number>
-<action_comment>Up to 50% SS taxable Single - between base and additional; 50% SS taxable per Pub 915 Worksheet 1 (Single thresholds)</action_comment>
-<action_dsl>set result.taxable_social_security = the minimum of (result.provisional_income - ss_base_amount_single) * 0.5 and result.total_social_security * 0.5</action_dsl>
+<action_comment>Pub. 915 Worksheet 1 lines 13-19: the smaller of half the benefits and half of line 13, plus 85% of line 12, but not more than 85% of the benefits (Form 1040 line 6b)</action_comment>
+<action_dsl>set result.taxable_social_security = the minimum of ((the minimum of (result.total_social_security * 0.5) and ((the minimum of result.ss_excess_over_base and result.ss_base_tier_width) * 0.5)) + result.ss_excess_over_adjusted_base * 0.85) and (result.total_social_security * 0.85)</action_dsl>
 <action_postfix>
-result.provisional_income ss_base_amount_single f- 0.5 fmul result.total_social_security 0.5 fmul fmin cvd /result.taxable_social_security xdef
+result.total_social_security 0.5 fmul result.ss_excess_over_base result.ss_base_tier_width fmin 0.5 fmul fmin result.ss_excess_over_adjusted_base 0.85 fmul f+ result.total_social_security 0.85 fmul fmin cvd /result.taxable_social_security xdef
 </action_postfix>
-<columns>----X--</columns>
+<columns>XX-</columns>
 </action_details>
 <action_details>
 <action_number>4</action_number>
-<action_comment>Up to 85% SS taxable - above additional amount; 85% SS taxable per Pub 915 Worksheet 2</action_comment>
-<action_dsl>set result.taxable_social_security = result.total_social_security * 0.85</action_dsl>
-<action_postfix>
-result.total_social_security 0.85 fmul cvd /result.taxable_social_security xdef
-</action_postfix>
-<columns>--X--X-</columns>
-</action_details>
-<action_details>
-<action_number>5</action_number>
-<action_comment>No SS income</action_comment>
+<action_comment>No benefits, nothing taxable</action_comment>
 <action_dsl>set result.taxable_social_security = 0</action_dsl>
 <action_postfix>
 0 cvd /result.taxable_social_security xdef
 </action_postfix>
-<columns>------X</columns>
+<columns>--X</columns>
+</action_details>
+<action_details>
+<action_number>5</action_number>
+<action_comment>Only the taxable part (line 6b) enters gross income and AGI; line 6a, the whole benefit, does not</action_comment>
+<action_dsl>add result.taxable_social_security to result.gross_income; add result.taxable_social_security to result.agi</action_dsl>
+<action_postfix>
+result.taxable_social_security cvd result.gross_income f+ /result.gross_income xdef result.taxable_social_security cvd result.agi f+ /result.agi xdef
+</action_postfix>
+<columns>XX-</columns>
 </action_details>
 </actions>
 <policy_statements>
 <policy_statement column="1">
-<policy_description>MFJ 0% of SS taxable - below $32k base amount per Publication 915</policy_description>
-<policy_statement_postfix>"MFJ 0% of SS taxable - below $32k base amount per Publication 915"</policy_statement_postfix>
+<policy_description>MFJ: {result.taxable_social_security} of {result.total_social_security} Social Security taxable per Pub. 915 Worksheet 1 (Form 1040 line 6b)</policy_description>
+<policy_statement_postfix>"MFJ: " result.taxable_social_security cvs strconcat " of " strconcat result.total_social_security cvs strconcat " Social Security taxable per Pub. 915 Worksheet 1 (Form 1040 line 6b)" strconcat</policy_statement_postfix>
 </policy_statement>
 <policy_statement column="2">
-<policy_description>MFJ up to 50% of SS taxable - between $32k and $44k per Publication 915 Worksheet 1</policy_description>
-<policy_statement_postfix>"MFJ up to 50% of SS taxable - between $32k and $44k per Publication 915 Worksheet 1"</policy_statement_postfix>
+<policy_description>{result.taxable_social_security} of {result.total_social_security} Social Security taxable per Pub. 915 Worksheet 1 (Form 1040 line 6b)</policy_description>
+<policy_statement_postfix>"" result.taxable_social_security cvs strconcat " of " strconcat result.total_social_security cvs strconcat " Social Security taxable per Pub. 915 Worksheet 1 (Form 1040 line 6b)" strconcat</policy_statement_postfix>
 </policy_statement>
 <policy_statement column="3">
-<policy_description>MFJ up to 85% of SS taxable - above $44k per Publication 915 Worksheet 2</policy_description>
-<policy_statement_postfix>"MFJ up to 85% of SS taxable - above $44k per Publication 915 Worksheet 2"</policy_statement_postfix>
-</policy_statement>
-<policy_statement column="4">
-<policy_description>Single 0% of SS taxable - below $25k base amount per Publication 915</policy_description>
-<policy_statement_postfix>"Single 0% of SS taxable - below $25k base amount per Publication 915"</policy_statement_postfix>
-</policy_statement>
-<policy_statement column="5">
-<policy_description>Single up to 50% of SS taxable - between $25k and $34k per Publication 915 Worksheet 1</policy_description>
-<policy_statement_postfix>"Single up to 50% of SS taxable - between $25k and $34k per Publication 915 Worksheet 1"</policy_statement_postfix>
-</policy_statement>
-<policy_statement column="6">
-<policy_description>Single up to 85% of SS taxable - above $34k per Publication 915 Worksheet 2</policy_description>
-<policy_statement_postfix>"Single up to 85% of SS taxable - above $34k per Publication 915 Worksheet 2"</policy_statement_postfix>
-</policy_statement>
-<policy_statement column="7">
-<policy_description>No SS taxability calculation needed</policy_description>
-<policy_statement_postfix>"No SS taxability calculation needed"</policy_statement_postfix>
+<policy_description>No Social Security benefits</policy_description>
+<policy_statement_postfix>"No Social Security benefits"</policy_statement_postfix>
 </policy_statement>
 </policy_statements>
 </decision_table>
@@ -6522,7 +6494,7 @@ result.total_social_security 0.85 fmul cvd /result.taxable_social_security xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>73</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Capital_Gains</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -6618,7 +6590,7 @@ income.gross_amount cvd result.total_qualified_dividends f+ /result.total_qualif
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>74</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Capital_Gains_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -6721,7 +6693,7 @@ job.filing_status "HOH" streq
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>75</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Capital_Gains_Tax_MFJ</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -6812,7 +6784,7 @@ perform when called
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>76</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Capital_Gains_Tax_HOH</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -6903,7 +6875,7 @@ perform when called
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>77</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Capital_Gains_Tax_Single</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -6994,7 +6966,7 @@ perform when called
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>78</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Apply_CG_Brackets_MFJ</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -7063,7 +7035,7 @@ result.cg_0_percent_mfj result.cg_rate_0_percent fmul result.cg_15_percent_mfj r
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>79</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Apply_CG_Brackets_HOH</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -7132,7 +7104,7 @@ result.cg_0_percent_hoh result.cg_rate_0_percent fmul result.cg_15_percent_hoh r
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>80</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Apply_CG_Brackets_Single</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -7201,7 +7173,7 @@ result.cg_0_percent_single result.cg_rate_0_percent fmul result.cg_15_percent_si
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>81</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_NIIT</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -7360,7 +7332,7 @@ result.magi_for_niit constants.niit_threshold_single f- 0.0 fmax cvd /result.nii
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>82</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Additional_Medicare_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -7497,7 +7469,7 @@ result.wages_for_additional_medicare constants.additional_medicare_threshold_sin
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>83</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_IRA_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -7656,7 +7628,7 @@ taxpayer.traditional_ira_contribution constants.ira_contribution_limit fmin cvd 
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>84</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_HSA_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -7780,7 +7752,7 @@ taxpayer.hsa_contribution constants.hsa_limit_self fmin cvd /taxpayer.hsa_deduct
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>85</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Student_Loan_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -7906,7 +7878,7 @@ constants.student_loan_max_deduction constants.student_loan_phaseout_end_mfj res
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>86</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_K1_Income</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -7964,7 +7936,7 @@ k1_income.ordinary_income cvd result.total_k1_ordinary_income f+ /result.total_k
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>87</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_K1_SE_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8022,7 +7994,7 @@ result.total_k1_se_earnings se_tax_rate fmul cvi /taxpayer.k1_se_tax xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>88</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_IRA_Accounts</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8089,7 +8061,7 @@ ira_account.contribution_amount result.total_ira_contributions swap addto
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>89</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Roth_Conversion_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8156,7 +8128,7 @@ result.total_ira_basis 0 f&gt;
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>90</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Farm_Income</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8214,7 +8186,7 @@ farm_income.gross_income result.total_farm_income swap addto
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>91</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Farm_SE_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8272,7 +8244,7 @@ result.net_farm_profit se_tax_rate fmul cvd /taxpayer.farm_se_tax xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>92</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Property_Sales</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8384,7 +8356,7 @@ property_sale.total_gain_loss result.total_collectibles_gain swap addto
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>93</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Section_1231</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8460,7 +8432,7 @@ result.net_section_1231 result.ordinary_loss swap addto
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>94</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Foreign_Income</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8518,7 +8490,7 @@ taxpayer.foreign_earned_income cvd result.total_foreign_earned_income f+ /result
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>95</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Foreign_Tax_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8585,7 +8557,7 @@ result.regular_tax result.foreign_source_taxable result.taxable_income fdiv fmul
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>96</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Foreign_Earned_Income</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8645,7 +8617,7 @@ taxpayer.foreign_earned_income constants.feie_cap min cvd /result.foreign_earned
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>97</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Installment_Sales</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8696,7 +8668,7 @@ payments_received gross_profit_ratio fmul cvd /result.installment_gain xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>98</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Like_Kind_Exchanges</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8747,7 +8719,7 @@ like_kind_exchange.cash_received like_kind_exchange.other_property_fmv f+ like_k
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>99</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Early_Distributions</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8807,7 +8779,7 @@ early_distribution.distribution_amount 0 f&gt;
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>100</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Kiddie_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8867,7 +8839,7 @@ dependent.unearned_income constants.kiddie_tax_threshold f&gt;
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>101</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Elderly_Disabled_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8927,7 +8899,7 @@ constants.elderly_credit_single cvd /result.elderly_base_amount xdef constants.e
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>102</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Estimated_Tax_Penalty</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -8978,7 +8950,7 @@ estimated_payment.payment_amount cvd result.total_estimated_payments f+ /result.
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>103</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Casualty_Losses</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9038,7 +9010,7 @@ casualty_loss.disaster_designation "" streq not
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>104</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Clean_Vehicle_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9098,7 +9070,7 @@ clean_vehicle.vehicle_type "new" streq { pop clean_vehicle.final_assembly_us tru
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>105</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Adoption_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9149,7 +9121,7 @@ constants.adoption_credit_max cvd /adoption.max_credit xdef adoption.qualified_e
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>106</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Combat_Zone_Pay_Exclusion</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9240,7 +9212,7 @@ taxpayer.combat_zone_pay constants.officer_combat_zone_cap fmin cvi /result.comb
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>107</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Military_Moving_Expenses</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9318,7 +9290,7 @@ taxpayer.moving_expense cvi /result.moving_expense_deduction xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>108</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_Household_Employment</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9378,7 +9350,7 @@ household_employee.cash_wages constants.fica_combined_rate fmul cvi /result.hous
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>109</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Process_NOL_Carryover</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9429,7 +9401,7 @@ result.nol_amount_available result.taxable_income_before_nol constants.nol_limit
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>110</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Coordinate_Military_And_Foreign_Income</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9496,7 +9468,7 @@ result.total_combat_zone_exclusion 0 f&gt; { pop job.foreign_earned_incomes leng
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>111</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Mortgage_Interest_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9556,7 +9528,7 @@ credit cvd /result.credit_amount xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>112</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Prior_Year_AMT_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9616,7 +9588,7 @@ prior_year_amt.credit_available regular_tax tentative_minimum_tax f- fmin cvi /r
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>113</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Partnership_Audit_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9667,7 +9639,7 @@ result.total_partnership_audit_adjustment constants.partnership_audit_rate * cvd
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>114</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Unreported_Tips_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9727,7 +9699,7 @@ unreported_tips.unreported_tips_amount constants.fica_employee_rate fmul cvd /re
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>115</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_LIHTC_Recapture</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9787,7 +9759,7 @@ recapture_amount interest f+ cvi /result.recapture_tax xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>116</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Part_Year_Allocation</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9859,7 +9831,7 @@ result.agi cvd /state_tax_result.state_agi xdef
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>117</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Synthesize_State_Tax_Result_If_Empty</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9901,7 +9873,7 @@ job.state_tax_results length 0 ==
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>118</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Log_State_Tax_Start</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -9952,7 +9924,7 @@ job.state_periods length 0 ==
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>119</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Apply_Part_Year_Allocations</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -10003,7 +9975,7 @@ perform when called
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>120</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Dispatch_State_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -10108,7 +10080,7 @@ perform when called
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>121</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Dispatch_Territory_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -10272,7 +10244,7 @@ job.territory "MP" streq
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>122</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_State_Source_Income</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -10326,7 +10298,7 @@ perform when called
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>123</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Build_State_Tax_Result_For_Period</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -10422,7 +10394,7 @@ state_period.resident_status "nonresident" streq
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>124</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Determine_State_Reciprocity</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -10615,7 +10587,7 @@ true cvb /state_tax_result.reciprocity_applies xdef job.state cvs /state_tax_res
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>125</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Carry_Resident_State_Tax_To_Result</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -10673,7 +10645,7 @@ state_tax_result.state_taxable_income cvd /result.computed_state_taxable_income 
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>126</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Compute_Roster_State_Tax</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -10796,7 +10768,7 @@ result.computed_state_taxable_income cvd /state_tax_result.state_taxable_income 
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>127</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>No_State_Tax_Table</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -10838,7 +10810,7 @@ perform when called
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>128</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Other_State_Tax_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -10896,7 +10868,7 @@ result.other_state_tax_paid 0 f&gt;
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>129</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Apply_Other_State_Tax_Credit</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -10963,7 +10935,7 @@ result.other_state_tax_paid state_tax_result.state_tax_before_credits result.oth
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>130</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Allocate_Income_By_State</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -11044,7 +11016,7 @@ state_period.start_date state_period.end_date daysbetween cvi /state_period.days
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>131</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Allocate_Income_To_State_Period</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -11129,7 +11101,7 @@ income.gross_amount state_period.allocation_percentage fmul cvd state_period.all
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>132</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Educator_Expenses</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -11185,7 +11157,7 @@ result.educator_expense_deduction taxpayer.educator_expenses constants.educator_
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>133</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Calculate_Medical_Expense_Deduction</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -11239,7 +11211,7 @@ result.agi constants.medical_floor_percentage fmul cvd /result.medical_expense_f
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>134</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Apply_Tax_Brackets_HOH</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>
@@ -11380,7 +11352,7 @@ bracket_1_hoh bracket_1_rate fmul bracket_2_hoh bracket_1_hoh f- bracket_2_rate 
 <relative_path>TaxReturn.xlsx</relative_path>
 <file_name>TaxReturn.xlsx</file_name>
 <sheet_number>135</sheet_number>
-<source_hash>sha256:b6131a8485f90eb7df971f6a0728520c59747fce5dd950ef2f587b7549bc13e7</source_hash>
+<source_hash>sha256:14452ede7b29ea5a42fdaa2337dec2f34b97b8890e6c6baa4fcd3c70ab941ab5</source_hash>
 </source>
 <table_name>Apply_Tax_Brackets_MFS</table_name>
 <xls_file>TaxReturn.xlsx</xls_file>

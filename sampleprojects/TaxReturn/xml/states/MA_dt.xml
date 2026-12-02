@@ -7,7 +7,7 @@
 <relative_path>MA.xlsx</relative_path>
 <file_name>MA.xlsx</file_name>
 <sheet_number>1</sheet_number>
-<source_hash>sha256:6727a5807c945d64a631c0a72383e225e87f09adf6af1d6727bf578a6f52d967</source_hash>
+<source_hash>sha256:b20afb46f8550582e7dc9fdcb4609333af58d9ba42805544a003af161001de0f</source_hash>
 </source>
 <table_name>MA_Tax</table_name>
 <xls_file>MA.xlsx</xls_file>
@@ -111,7 +111,7 @@ result.ma_taxable_income cvd /result.computed_state_taxable_income xdef result.m
 <relative_path>MA.xlsx</relative_path>
 <file_name>MA.xlsx</file_name>
 <sheet_number>2</sheet_number>
-<source_hash>sha256:6727a5807c945d64a631c0a72383e225e87f09adf6af1d6727bf578a6f52d967</source_hash>
+<source_hash>sha256:b20afb46f8550582e7dc9fdcb4609333af58d9ba42805544a003af161001de0f</source_hash>
 </source>
 <table_name>MA_Military_Retirement_Exclusion</table_name>
 <xls_file>MA.xlsx</xls_file>
@@ -133,7 +133,7 @@ result.ma_taxable_income cvd /result.computed_state_taxable_income xdef result.m
 <relative_path>MA.xlsx</relative_path>
 <file_name>MA.xlsx</file_name>
 <sheet_number>3</sheet_number>
-<source_hash>sha256:6727a5807c945d64a631c0a72383e225e87f09adf6af1d6727bf578a6f52d967</source_hash>
+<source_hash>sha256:b20afb46f8550582e7dc9fdcb4609333af58d9ba42805544a003af161001de0f</source_hash>
 </source>
 <table_name>MA_Exemption_Ratio</table_name>
 <xls_file>MA.xlsx</xls_file>
@@ -167,10 +167,10 @@ result.state_calc_resident_status "part_year" streq
 <actions>
 <action_details>
 <action_number>1</action_number>
-<action_comment>2025 Form 1-NR/PY line 14g: divide line 14d (Massachusetts-source income) by line 14f (total income this return = 14d + 14e), carried to four decimal places. 14e is non-Massachusetts income, not less than 0 (form), from total U.S. income before adjustments (Form 1040 line 9) less what Massachusetts does not tax; Social Security and state tax refunds are the exclusions the engine models (see result.ma_non_ma_income). The Social Security term subtracts the whole benefit because the federal pass (Calculate_SS_Taxability) includes the whole benefit in gross_income; when the federal pass is corrected, subtract result.taxable_social_security instead -- scenario MultiState_19 holds the Massachusetts figure ($1,423.26) either way and will say so. Not federal AGI: the review of #1328 showed a $7,000 IRA deduction moving the ratio from 0.25 to 0.2655 when AGI was the denominator. The cap at 1.0 follows from 14e &gt;= 0</action_comment>
-<action_dsl>set result.ma_non_ma_income = the maximum of (result.gross_income - result.total_social_security - result.state_tax_refund - result.state_calc_agi) and 0.0; set result.ma_total_income = result.state_calc_agi + result.ma_non_ma_income; set result.ma_exemption_ratio = (result.state_calc_agi / result.ma_total_income) rounded to 4 decimal places; add "  MA deduction and exemption ratio (Form 1-NR/PY line 14g): Massachusetts income $" + result.state_calc_agi + " (14d) / total income this return $" + result.ma_total_income + " (14f = 14d + non-Massachusetts income $" + result.ma_non_ma_income + " (14e)) = " + result.ma_exemption_ratio to job.audit_trail</action_dsl>
+<action_comment>2025 Form 1-NR/PY line 14g: divide line 14d (Massachusetts-source income) by line 14f (total income this return = 14d + 14e), carried to four decimal places. 14e is non-Massachusetts income, not less than 0 (form), from total U.S. income before adjustments (Form 1040 line 9) less what Massachusetts does not tax; Social Security and state tax refunds are the exclusions the engine models (see result.ma_non_ma_income). The Social Security term subtracts result.taxable_social_security, the Form 1040 line 6b part the federal pass (Calculate_SS_Taxability) puts in gross_income (#1335); scenario MultiState_19 holds the Massachusetts figure ($1,423.26). Not federal AGI: the review of #1328 showed a $7,000 IRA deduction moving the ratio from 0.25 to 0.2655 when AGI was the denominator. The cap at 1.0 follows from 14e &gt;= 0</action_comment>
+<action_dsl>set result.ma_non_ma_income = the maximum of (result.gross_income - result.taxable_social_security - result.state_tax_refund - result.state_calc_agi) and 0.0; set result.ma_total_income = result.state_calc_agi + result.ma_non_ma_income; set result.ma_exemption_ratio = (result.state_calc_agi / result.ma_total_income) rounded to 4 decimal places; add "  MA deduction and exemption ratio (Form 1-NR/PY line 14g): Massachusetts income $" + result.state_calc_agi + " (14d) / total income this return $" + result.ma_total_income + " (14f = 14d + non-Massachusetts income $" + result.ma_non_ma_income + " (14e)) = " + result.ma_exemption_ratio to job.audit_trail</action_dsl>
 <action_postfix>
-result.gross_income result.total_social_security f- result.state_tax_refund f- result.state_calc_agi f- 0.0 fmax cvd /result.ma_non_ma_income xdef result.state_calc_agi result.ma_non_ma_income f+ cvd /result.ma_total_income xdef result.state_calc_agi result.ma_total_income fdiv 4 0.5 roundto cvd /result.ma_exemption_ratio xdef "  MA deduction and exemption ratio (Form 1-NR/PY line 14g): Massachusetts income $" result.state_calc_agi strconcat " (14d) / total income this return $" strconcat result.ma_total_income strconcat " (14f = 14d + non-Massachusetts income $" strconcat result.ma_non_ma_income strconcat " (14e)) = " strconcat result.ma_exemption_ratio strconcat job.audit_trail swap addto
+result.gross_income result.taxable_social_security f- result.state_tax_refund f- result.state_calc_agi f- 0.0 fmax cvd /result.ma_non_ma_income xdef result.state_calc_agi result.ma_non_ma_income f+ cvd /result.ma_total_income xdef result.state_calc_agi result.ma_total_income fdiv 4 0.5 roundto cvd /result.ma_exemption_ratio xdef "  MA deduction and exemption ratio (Form 1-NR/PY line 14g): Massachusetts income $" result.state_calc_agi strconcat " (14d) / total income this return $" strconcat result.ma_total_income strconcat " (14f = 14d + non-Massachusetts income $" strconcat result.ma_non_ma_income strconcat " (14e)) = " strconcat result.ma_exemption_ratio strconcat job.audit_trail swap addto
 </action_postfix>
 <columns>X--</columns>
 </action_details>

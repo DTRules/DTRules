@@ -630,10 +630,13 @@ load-bearing enough to record:
   in the form's order: 8d is the cap less Social Security, 8f the smaller of
   8d and the benefits, so $30,000 of pay with $20,000 of Social Security
   deducts $28,216, not $10,000 (`TestIdahoRetirementBenefitsCapOrder`, ID_02).
-  Two Idaho Social Security gaps remain: Form 39R line 7, which subtracts the
-  Social Security taxed federally, is not modelled, and the federal pass puts
-  the whole benefit into AGI rather than the Form 1040 line 6b taxable part
-  (#1335), so ID_02 states the lawful AGI and fails its AGI check until then.
+  One Idaho Social Security gap remains: Form 39R line 7, which subtracts the
+  Social Security taxed federally, is not modelled. ID_02 validates cleanly
+  since the federal pass carries only the taxable part of the benefits
+  (#1335). Tax withheld from military retired pay (Form 1099-R box 4) is the
+  taxpayer's `military_retirement_withholding`, which `Process_Military_Retirement`
+  adds to the payments (Form 1040 line 25b; #1336,
+  `TestMilitaryRetirementWithholdingIsPayment`).
   Other pension income that shares a cap (KY, CO at 55, GA at 62), SBP
   annuities and the disabled-retiree tests (ID) are not modelled. The
   flat-tax tables were brought to their 2025 forms where that was a constant
@@ -656,14 +659,40 @@ load-bearing enough to record:
   multiplies the wrong operand and whose constants are 2023 figures labelled
   2025. `TestMilitaryRetirementReachesRules` runs IL_01 and fails if the
   pension stops reaching AGI.
-- **The OBBBA senior deduction is modelled as an above-the-line adjustment
-  with a cliff.** `Calculate_Senior_Deduction` gives the full $6,000 below
-  $75,000 of gross income ($150,000 joint) and nothing at or above it, and
-  `Calculate_Gross_Income` subtracts it in reaching AGI. The law (IRC
-  63(f)(5)) reduces it by 6% of MAGI over the threshold and takes it after
-  AGI. A 65-or-older return at or above the threshold (OR_01, CA_01 among
-  the military-retirement scenarios) states the lawful taxable income and
-  fails the rules' federal check until this is fixed. NC_01 and PA_01 carry
+- **Social Security enters AGI as the Pub. 915 taxable part (Form 1040 line
+  6b), not the whole benefit (#1335).** `result.total_social_security` is the
+  taxpayers' `social_security_income` plus every income entity of type
+  `social_security`; `Process_Other_Income` routes those entities there
+  rather than into other income. `Calculate_SS_Taxability`, the last step of
+  `Calculate_Gross_Income`, works Worksheet 1: `provisional_income` (line 8)
+  is AGI before the benefits plus half the benefits, with the student loan
+  interest deduction and `total_obbba_deductions` added back because line 7
+  does not subtract them; `ss_excess_over_base`, `ss_base_tier_width` and
+  `ss_excess_over_adjusted_base` are lines 10 to 12; the taxable part is the
+  smaller of line 17 and 85% of the benefits, and only it is added to gross
+  income and AGI. Not modelled: tax-exempt interest (line 4, no field), the
+  foreign and possession exclusions (line 5), and the zero base amount of a
+  separate return whose spouses lived together at any time in the year,
+  which takes the $25,000 amounts. `TestSocialSecurityTaxablePartOnly`
+  works five returns through the worksheet, each with the benefits on the
+  taxpayer and as an income entity.
+- **The OBBBA senior deduction is taken after AGI (Form 1040 line 13b;
+  2025 Schedule 1-A Part V).** `Calculate_Taxable_Income` performs
+  `Calculate_Senior_Deduction` once AGI is final, so its MAGI includes the
+  taxable Social Security: $6,000 per taxpayer 65 or older, each reduced by
+  `senior_phaseout_rate` (6%) of AGI over $75,000 ($150,000 joint), not
+  below zero, and none on a married-filing-separately return. Taxable income
+  is AGI less the standard or itemized deduction, the QBI deduction and the
+  senior deduction. MAGI adds nothing to AGI, because no foreign or
+  possession exclusion is modelled. `TestSeniorDeductionAfterAGI` holds the
+  phase-out, the separate-return bar and AGI unchanged by the deduction. The
+  tips and overtime deductions belong on the same line but the rules still
+  subtract them in reaching AGI (#1345). OBBBA_06 states the lawful AGI and
+  fails its AGI check until that is fixed, and `TestOBBBADeductions` pins AGI
+  net of them. OR_01 and CA_01, among the military-retirement scenarios,
+  state the lawful senior deduction (OR_01 $6,000 at $75,000; CA_01 $6,000
+  less 6% of $5,000 = $5,700) and now pass their federal check; they fail
+  only their state check, as the military-retirement paragraph above says. NC_01 and PA_01 carry
   `dividend_income`, `interest_income` and `social_security` tags on the
   taxpayer that the mapping does not read (interest and dividends are income
   entities; the Social Security tag is `social_security_income`), so they
@@ -676,7 +705,9 @@ load-bearing enough to record:
   scenarios come clean (#1140, #1322) and fell once, 362 to 338, when #1317
   made the check stricter; it rose 345 to 361 when #1330 mapped military
   retired pay, brought the CO and UT tables to their forms and added two
-  nonresident military scenarios. The scenarios still under it fail validation; each
+  nonresident military scenarios, and 361 to 367 when #1335 put only the
+  taxable part of Social Security in AGI and took the senior deduction after
+  AGI. The scenarios still under it fail validation; each
   is brought clean by fixing whatever is wrong (scenario, mapping or rule),
   never by restating the scenario to match the rules.
 - **The ScheduleH scenarios compute no Schedule H tax.** `TaxReturn_map.xml`
