@@ -446,3 +446,34 @@ func TestFixedTypeRegistration(t *testing.T) {
 		t.Error("RFixed.Type() must return TypeFixed")
 	}
 }
+
+// TestParseRFixedExact covers the parser for values handed in from outside
+// the rules: exact on the 10^-8 grid or refused, never truncated (#1337).
+func TestParseRFixedExact(t *testing.T) {
+	ok := map[string]string{
+		"1500.25":        "1500.25000000",
+		"1500.25fp":      "1500.25000000",
+		"-0.00000001":    "-0.00000001",
+		"1.500000000000": "1.50000000",
+		" 42 ":           "42.00000000",
+	}
+	for in, want := range ok {
+		f, err := ParseRFixedExact(in)
+		if err != nil {
+			t.Errorf("ParseRFixedExact(%q): %v", in, err)
+			continue
+		}
+		if got := f.StringValue(); got != want {
+			t.Errorf("ParseRFixedExact(%q) = %s, want %s", in, got, want)
+		}
+	}
+	for _, in := range []string{"0.000000001", "1.123456789", "abc", "1.2.3", "", "  ", "null", "fp"} {
+		if f, err := ParseRFixedExact(in); err == nil {
+			t.Errorf("ParseRFixedExact(%q) = %s, want an error", in, f.StringValue())
+		}
+	}
+	// PromoteToRFixed still takes no string: arithmetic never parses text.
+	if _, err := PromoteToRFixed(GetRString("1.5")); err == nil {
+		t.Error("PromoteToRFixed must not accept a string")
+	}
+}

@@ -164,6 +164,32 @@ func GetRFixedFromString(s string) (*RFixed, error) {
 	return newRFixedFromMantissa(mantissa)
 }
 
+// ParseRFixedExact parses a decimal string into an RFixed and refuses one
+// that does not land exactly on the 10^-8 grid: "1500.25" and "1.500000000"
+// parse, "0.000000001" does not. It is the parser for a value handed in from
+// outside the rules (a data file, a Go host's Put of a string), where
+// GetRFixedFromString's silent truncation would change the figure supplied
+// (#1337). Blank and "null" are refused too; a caller that means "no value"
+// must not reach for this.
+func ParseRFixedExact(s string) (*RFixed, error) {
+	t := strings.TrimSpace(s)
+	if t == "" || strings.EqualFold(t, "null") {
+		return nil, ConversionError("RFixed.ParseRFixedExact", "no fixed-point value in '"+s+"'")
+	}
+	body := t
+	if strings.HasSuffix(strings.ToLower(body), "fp") {
+		body = body[:len(body)-2]
+	}
+	if dot := strings.IndexByte(body, '.'); dot >= 0 {
+		frac := body[dot+1:]
+		if len(frac) > FixedDecimals && strings.Trim(frac[FixedDecimals:], "0") != "" {
+			return nil, ConversionError("RFixed.ParseRFixedExact",
+				"'"+s+"' has digits beyond the fixed-point grid of 10^-8")
+		}
+	}
+	return GetRFixedFromString(t)
+}
+
 func allDigits(s string) bool {
 	for i := 0; i < len(s); i++ {
 		if s[i] < '0' || s[i] > '9' {

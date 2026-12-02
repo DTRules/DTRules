@@ -26,8 +26,10 @@ package datafile
 
 import (
 	"encoding/xml"
+	"fmt"
 	"io"
 	"strings"
+	"time"
 
 	"github.com/DTRules/DTRules/pkg/dtrules"
 	"github.com/DTRules/DTRules/pkg/dtrules/entity"
@@ -262,18 +264,56 @@ func readEntityBody(dec *xml.Decoder, e *entity.REntity, find EntityFinder, crea
 				// A value handed in from outside the rules has to satisfy the
 				// field's declared constraints; a violation fails the load
 				// rather than falling through to a default column (#1209).
-				val := dtrules.GetRString(txt)
+				val, skip, err := scalarValue(entry, txt)
+				if err != nil {
+					return fieldError(e, field, txt, err)
+				}
+				if skip {
+					continue
+				}
 				if err := entity.CheckExternalWrite(e, field, val); err != nil {
 					return err
 				}
-				// Put coerces the text to the field's declared type, and (when
-				// tracking is on, i.e. authoritative) marks it collected.
-				_ = e.Put(field, val)
+				// Put coerces the value to the field's declared type, and (when
+				// tracking is on, i.e. authoritative) marks it collected. A value
+				// that cannot be coerced fails the load, as a constraint
+				// violation does: dropping it would run the rules on the
+				// field's default as if the file had said so (#1337).
+				if err := e.Put(field, val); err != nil {
+					return fieldError(e, field, txt, err)
+				}
 			}
 		case xml.EndElement:
 			return nil
 		}
 	}
+}
+
+// scalarValue turns the text of a scalar field element into the value to
+// Put. Text is handed to Put as a string, which coerces it to the declared
+// type, except where Put cannot: a date is parsed here in the two forms
+// Write produces (YYYY-MM-DD, and RFC 3339 for an instant with a time of
+// day). An empty element of any type but string carries no value; skip says
+// so, and the field keeps what it held.
+func scalarValue(entry *entity.EntityEntry, txt string) (val dtrules.Object, skip bool, err error) {
+	if txt == "" && entry.Type != dtrules.TypeString {
+		return nil, true, nil
+	}
+	if entry.Type == dtrules.TypeDate {
+		for _, layout := range []string{"2006-01-02", time.RFC3339Nano} {
+			if t, perr := time.Parse(layout, txt); perr == nil {
+				return dtrules.GetRTime(t), false, nil
+			}
+		}
+		return nil, false, dtrules.ConversionError("datafile.Read",
+			"not a date: use YYYY-MM-DD or RFC 3339")
+	}
+	return dtrules.GetRString(txt), false, nil
+}
+
+// fieldError names the entity, field and text a load could not apply.
+func fieldError(e *entity.REntity, field *dtrules.RName, txt string, err error) error {
+	return fmt.Errorf("data file: %s.%s = %q: %w", e.GetName().GetName(), field.GetName(), txt, err)
 }
 
 // readArray reads the elements of an array field until its closing tag.
@@ -355,4 +395,3 @@ func readText(dec *xml.Decoder) (string, error) {
 		}
 	}
 }
-
