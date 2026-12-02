@@ -811,7 +811,10 @@ The supported sequence:
 
 1. **Load.** `session.NewRuleSet(name)`, then `LoadFromDirectory(xmlDir)` or
    `LoadFromFS(fsys, root)` for a `//go:embed`ed `xml/` tree. A loaded rule set
-   is immutable and shareable.
+   is immutable and shareable: executing it writes nothing to it, first run
+   included, so any number of goroutines may run sessions against one rule
+   set at once (#1340; `TestSharedRuleSetConcurrentFirstExecution` holds this
+   under `go test -race`).
 2. **Session.** `rs.NewSession()` per execution — a session owns one entity
    stack.
 3. **Data in**, either way of §2.5:

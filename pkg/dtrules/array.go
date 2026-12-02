@@ -23,10 +23,14 @@ import (
 // RArray represents an array in the rules engine.
 // Arrays come in executable (code blocks) and non-executable (data) forms.
 // They share the same underlying data but have different execution behavior.
+//
+// Reading or executing an array never writes to it. The executable arrays of
+// a loaded rule set are shared by every session running against it, so a
+// write on first execution is a data race (#1340): there is one element
+// slice, and only the mutators (Add, AddAt, Delete, Remove, Clear) change it.
 type RArray struct {
 	BaseObject
-	array      []Object // Dynamic array form
-	code       []Object // Cached/compiled form for execution
+	array      []Object // Elements; shared with pair
 	pair       *RArray  // Partner with opposite executable state
 	executable bool     // Whether this is the executable version
 	dups       bool     // Whether duplicates are allowed
@@ -137,17 +141,6 @@ func intToStr(i int) string {
 	return strconv.Itoa(i)
 }
 
-// uncache ensures the array is in mutable form.
-func (r *RArray) uncache() {
-	if r.array == nil && r.code != nil {
-		r.array = make([]Object, len(r.code))
-		copy(r.array, r.code)
-		r.pair.array = r.array
-		r.code = nil
-		r.pair.code = nil
-	}
-}
-
 // Type returns the type for this object.
 func (r *RArray) Type() *RType {
 	return TypeArray
@@ -155,21 +148,10 @@ func (r *RArray) Type() *RType {
 
 // Execute runs each element in the array.
 func (r *RArray) Execute(state State) error {
-	// Cache to code form if needed
-	if r.code == nil {
-		r.code = make([]Object, len(r.array))
-		copy(r.code, r.array)
-		r.pair.code = r.code
-		r.array = nil
-		r.pair.array = nil
-	}
-
-	// Empty array is a no-op
-	if len(r.code) == 0 {
-		return nil
-	}
-
-	for i, obj := range r.code {
+	// Read-only: the array may belong to a shared rule set (#1340). The
+	// range takes the slice header once, so an append during execution does
+	// not extend this run.
+	for i, obj := range r.array {
 		err := obj.ArrayExecute(state)
 		if err != nil {
 			// Add postfix context to error
@@ -213,7 +195,6 @@ func (r *RArray) IsExecutable() bool {
 
 // Equals compares this array with another object.
 func (r *RArray) Equals(o Object) (bool, error) {
-	r.uncache()
 	if o.Type() != TypeArray {
 		return false, nil
 	}
@@ -221,7 +202,6 @@ func (r *RArray) Equals(o Object) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	other.uncache()
 
 	if len(r.array) != len(other.array) {
 		return false, nil
@@ -252,16 +232,9 @@ func (r *RArray) StringValue() string {
 		sb.WriteString("[ ")
 	}
 
-	if r.array != nil {
-		for _, obj := range r.array {
-			sb.WriteString(obj.StringValue())
-			sb.WriteString(" ")
-		}
-	} else if r.code != nil {
-		for _, obj := range r.code {
-			sb.WriteString(obj.StringValue())
-			sb.WriteString(" ")
-		}
+	for _, obj := range r.array {
+		sb.WriteString(obj.StringValue())
+		sb.WriteString(" ")
 	}
 
 	if r.executable {
@@ -271,7 +244,6 @@ func (r *RArray) StringValue() string {
 	}
 	return sb.String()
 }
-
 
 // TraceArrayAdd emits the addto trace event for an element added to ar.
 // Entities are recorded by reference (entity + id attributes) since they
@@ -348,16 +320,9 @@ func (r *RArray) PostFix() string {
 		sb.WriteString("[")
 	}
 
-	if r.array != nil {
-		for _, obj := range r.array {
-			sb.WriteString(obj.PostFix())
-			sb.WriteString(" ")
-		}
-	} else if r.code != nil {
-		for _, obj := range r.code {
-			sb.WriteString(obj.PostFix())
-			sb.WriteString(" ")
-		}
+	for _, obj := range r.array {
+		sb.WriteString(obj.PostFix())
+		sb.WriteString(" ")
 	}
 
 	if r.executable {
@@ -370,7 +335,6 @@ func (r *RArray) PostFix() string {
 
 // generatePostfix generates postfix with error marker.
 func (r *RArray) generatePostfix(errorIndex int) string {
-	r.uncache()
 	var sb strings.Builder
 	for i, obj := range r.array {
 		if i == errorIndex {
@@ -387,34 +351,20 @@ func (r *RArray) generatePostfix(errorIndex int) string {
 
 // Clone creates a shallow copy of this array.
 func (r *RArray) Clone(session Session) (Object, error) {
-	newElements := make([]Object, r.Size())
-	if r.array != nil {
-		copy(newElements, r.array)
-	} else if r.code != nil {
-		copy(newElements, r.code)
-	}
+	newElements := make([]Object, len(r.array))
+	copy(newElements, r.array)
 	return NewArrayWithElements(session, r.dups, newElements, r.executable)
 }
 
 // DeepCopy creates a deep copy of this array.
 func (r *RArray) DeepCopy(session Session) (Object, error) {
-	newElements := make([]Object, r.Size())
-	if r.array != nil {
-		for i, elem := range r.array {
-			cloned, err := elem.Clone(session)
-			if err != nil {
-				return nil, err
-			}
-			newElements[i] = cloned
+	newElements := make([]Object, len(r.array))
+	for i, elem := range r.array {
+		cloned, err := elem.Clone(session)
+		if err != nil {
+			return nil, err
 		}
-	} else if r.code != nil {
-		for i, elem := range r.code {
-			cloned, err := elem.Clone(session)
-			if err != nil {
-				return nil, err
-			}
-			newElements[i] = cloned
-		}
+		newElements[i] = cloned
 	}
 	return NewArrayWithElements(session, r.dups, newElements, r.executable)
 }
@@ -426,7 +376,6 @@ func (r *RArray) RClone() Object {
 
 // ArrayValue returns the slice of elements.
 func (r *RArray) ArrayValue() ([]Object, error) {
-	r.uncache()
 	return r.array, nil
 }
 
@@ -442,7 +391,6 @@ func (r *RArray) RStringValue() *RString {
 
 // Add adds an element to this array.
 func (r *RArray) Add(v Object) bool {
-	r.uncache()
 	if !r.dups && r.Contains(v) {
 		return false
 	}
@@ -460,7 +408,6 @@ func (r *RArray) AddAt(index int, v Object) error {
 	if index < 0 {
 		return OutOfBoundsError("RArray.AddAt", "negative index not allowed")
 	}
-	r.uncache()
 	if a, ok := v.(*RArray); ok {
 		a.Adopt()
 	}
@@ -476,7 +423,6 @@ func (r *RArray) AddAt(index int, v Object) error {
 
 // Get returns the element at the given index.
 func (r *RArray) Get(index int) (Object, error) {
-	r.uncache()
 	if index < 0 || index >= len(r.array) {
 		return nil, OutOfBoundsError("RArray", "Index out of bounds")
 	}
@@ -485,7 +431,6 @@ func (r *RArray) Get(index int) (Object, error) {
 
 // Delete removes the element at the given index.
 func (r *RArray) Delete(index int) {
-	r.uncache()
 	if index >= 0 && index < len(r.array) {
 		r.array = append(r.array[:index], r.array[index+1:]...)
 		r.pair.array = r.array
@@ -494,7 +439,6 @@ func (r *RArray) Delete(index int) {
 
 // Remove removes the first occurrence of the given element.
 func (r *RArray) Remove(v Object) {
-	r.uncache()
 	for i, elem := range r.array {
 		eq, err := elem.Equals(v)
 		if err == nil && eq {
@@ -506,7 +450,6 @@ func (r *RArray) Remove(v Object) {
 
 // Contains checks if the array contains the given element.
 func (r *RArray) Contains(v Object) bool {
-	r.uncache()
 	for _, elem := range r.array {
 		eq, err := elem.Equals(v)
 		if err == nil && eq {
@@ -518,13 +461,7 @@ func (r *RArray) Contains(v Object) bool {
 
 // Size returns the number of elements in the array.
 func (r *RArray) Size() int {
-	if r.array != nil {
-		return len(r.array)
-	}
-	if r.code != nil {
-		return len(r.code)
-	}
-	return 0
+	return len(r.array)
 }
 
 // IsEmpty returns true if the array is empty.
@@ -535,9 +472,7 @@ func (r *RArray) IsEmpty() bool {
 // Clear removes all elements from the array.
 func (r *RArray) Clear() {
 	r.array = make([]Object, 0)
-	r.code = nil
 	r.pair.array = r.array
-	r.pair.code = nil
 }
 
 // GetID returns the unique ID for this array.
@@ -547,7 +482,6 @@ func (r *RArray) GetID() int {
 
 // GetIterator returns a slice for iteration.
 func (r *RArray) GetIterator() []Object {
-	r.uncache()
 	return r.array
 }
 
