@@ -303,6 +303,14 @@ The flag is sticky until reset;
 and writes it on the `--save` root as `<dtrules-data changed="true|false">`.
 `datafile.Read` ignores the attribute.
 
+**Random numbers.** Every operator that draws a random number (today only
+`randomize`) draws from the state's seeded generator, `State.Random()`
+(`DTState.Rand`, seeded from `DTState.Seed`), never from the package-level
+`math/rand` functions (#1341). A session's state is created with a fixed seed,
+so the same rules on the same data shuffle the same way on every run, and a
+trace of a run that randomized can be replayed exactly. A host that wants a
+different order sets `Seed` and `Rand` on the state before the run.
+
 **Dates and time.** A date value is an instant that carries a zone.
 
 - `d + N days|months|years` is calendar arithmetic (Go `AddDate` in the date's

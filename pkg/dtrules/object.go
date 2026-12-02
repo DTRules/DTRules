@@ -18,6 +18,7 @@
 package dtrules
 
 import (
+	"math/rand"
 	"time"
 )
 
@@ -211,6 +212,11 @@ type State interface {
 
 	// GetSession returns the associated session
 	GetSession() Session
+
+	// Random returns the state's seeded random number generator. Every
+	// operator that draws random numbers uses it, never the package-level
+	// math/rand functions, so a run with a given seed is reproducible (#1341).
+	Random() *rand.Rand
 
 	// TestState checks if a state flag is set
 	TestState(flag int) bool
