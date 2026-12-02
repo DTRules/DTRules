@@ -51,6 +51,19 @@ var validTypes = map[string]bool{
 	"entity":  true,
 }
 
+// FieldTypes lists the field types the authoring API accepts, sorted. The
+// JSON Schema `dtrules edd schema` emits enumerates the same set; a test
+// holds the two together so the schema cannot omit a type the API takes
+// (#1344: it omitted `fixed`).
+func FieldTypes() []string {
+	out := make([]string, 0, len(validTypes))
+	for t := range validTypes {
+		out = append(out, t)
+	}
+	sort.Strings(out)
+	return out
+}
+
 // EDD is a typed view of a project's Entity Data Dictionary. Mutations are
 // reflected in the underlying XML and persisted via Project.SaveEDD.
 type EDD struct {
@@ -102,6 +115,13 @@ type Attribute struct {
 	// "keep existing" on a patch; "0" clears the limit.
 	MaxLength string
 	MaxWords  string
+
+	// ClearDefault, on a patch, removes the field's default so that a fact
+	// nobody supplies loads as null rather than as a value (#1344). An empty
+	// Default already means "keep existing" on a patch, so removal needs a
+	// signal of its own; when set, Default is ignored. It has no meaning
+	// outside UpdateAttribute and is never read back from the XML.
+	ClearDefault bool
 }
 
 // Option is one choice for a multiple_choice question.
@@ -329,7 +349,8 @@ func (e *Entity) AddAttribute(a Attribute) error {
 }
 
 // UpdateAttribute replaces the named attribute. Fields in the replacement that
-// are empty strings are treated as "keep existing value".
+// are empty strings are treated as "keep existing value"; a.ClearDefault is
+// how a patch removes the default.
 func (e *Entity) UpdateAttribute(name string, a Attribute) error {
 	for i, f := range e.xmlEntity.Fields {
 		if f.Name != name {
@@ -368,7 +389,9 @@ func mergeAttribute(base, patch Attribute) Attribute {
 	if patch.Subtype != "" {
 		result.Subtype = patch.Subtype
 	}
-	if patch.Default != "" {
+	if patch.ClearDefault {
+		result.Default = ""
+	} else if patch.Default != "" {
 		result.Default = patch.Default
 	}
 	if patch.Access != "" {

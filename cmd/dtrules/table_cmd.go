@@ -795,5 +795,9 @@ Commands:
 Patch operations:
   add-entity, delete-entity,
   add-field, update-field, delete-field,
-  set-comment`)
+  set-comment
+
+update-field changes only the keys it carries. To remove a field's default,
+so that a fact nobody supplies is null, send "default": null:
+  {"op":"update-field","entity":"claim","field":{"name":"amount","default":null}}`)
 }
