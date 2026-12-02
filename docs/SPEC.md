@@ -179,6 +179,11 @@ Excel workbook ──dtrules build──▶ XML (DSL + compiled postfix) ──l
   loses nothing the mapping model holds.
 - The loader is strict. It executes stored postfix and refuses DSL with
   missing or empty postfix; it does not recompile at load time.
+- `ruleset.CompiledRuleSet.Serialize` writes a binary form of a compiled rule
+  set. The CLI and the loader do not use it; the XML rule files are what is
+  shipped. Its output is still a function of the rule set alone: tables and
+  metadata are written in sorted key order, so the same rule set always
+  serialises to the same bytes and a hash of them identifies it (#1343).
 
 ## 2.3 The EL compiler
 
