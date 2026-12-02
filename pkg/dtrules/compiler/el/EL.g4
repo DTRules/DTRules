@@ -930,13 +930,18 @@ bexpr
     // Boolean operations
     | bexpr EQ bexpr                                        # boolBoolEq
     | bexpr NEQ bexpr                                       # boolBoolNeq
+    // Postfix null tests bind tighter than AND, OR and NOT. In ANTLR's
+    // left-recursion rewrite an earlier alternative is a higher precedence
+    // level; listed after OR, `a is null or b is null` parsed as
+    // `(a is null or b) is null` and the guard failed open when a was null,
+    // and `not a is null` parsed as `(not a) is null` (#1338).
+    | bexpr ISNULL                                          # boolBexprIsNull
+    | bexpr ISNOTNULL                                       # boolBexprIsNotNull
     | bexpr AND bexpr                                       # boolAnd
     | bexpr OR bexpr                                        # boolOr
     | NOT bexpr                                             # boolNot
 
-    // Null tests
-    | bexpr ISNULL                                          # boolBexprIsNull
-    | bexpr ISNOTNULL                                       # boolBexprIsNotNull
+    // Null tests (the bexpr suffix forms sit above AND/OR/NOT; see there)
     | number ISNULL                                         # boolNumIsNull
     | number ISNOTNULL                                      # boolNumIsNotNull
     | dexpr ISNULL                                          # boolDateIsNull

@@ -230,6 +230,13 @@ sweep, so each list can only shrink.
 `==`, `streq`, …). They parse as a string comparison, and used to compare
 every type as text (#1310).
 
+In `bexpr`, as in arithmetic, an earlier alternative is a higher precedence
+level. The postfix null tests `x is null` and `x is not null` bind tighter
+than `and`, `or` and `not`: `a is null or b is null` is
+`(a is null) or (b is null)`, and `not a is null` is `not (a is null)`. They
+were listed after `or`, so the unparenthesised guard applied its second
+`isnull` to the `or`'s result and was false when `a` was null (#1338).
+
 `grammar_label_misses.tsv` is empty: an alternative the parser can never
 choose is deleted, with its emitter, rather than kept and listed (#1250). An
 alternative that differs from an earlier one only by which `typedX : IDENT`
