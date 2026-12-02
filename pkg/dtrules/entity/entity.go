@@ -492,7 +492,14 @@ func (e *REntity) Put(name *dtrules.RName, value dtrules.Object) error {
 		case dtrules.TypeBigInt.GetID():
 			value, err = value.RBigIntValue()
 		case dtrules.TypeFixed.GetID():
-			value, err = dtrules.PromoteToRFixed(value)
+			// Text written to a fixed field is parsed exactly; integers and
+			// bigints promote. PromoteToRFixed itself takes no string, so that
+			// arithmetic never turns text into a number (#1337).
+			if str, ok := value.(*dtrules.RString); ok {
+				value, err = dtrules.ParseRFixedExact(str.StringValue())
+			} else {
+				value, err = dtrules.PromoteToRFixed(value)
+			}
 		}
 		if err != nil {
 			return err

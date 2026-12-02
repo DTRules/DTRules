@@ -120,6 +120,32 @@ func TestEntityPutFixedCoercion(t *testing.T) {
 		}
 	})
 
+	t.Run("string parses exactly to RFixed (#1337)", func(t *testing.T) {
+		if err := refEntity.Put(amountName, dtrules.GetRString("1500.25")); err != nil {
+			t.Fatalf("Put string: %v", err)
+		}
+		v, _ := refEntity.Get(amountName)
+		fp, ok := v.(*dtrules.RFixed)
+		if !ok {
+			t.Fatalf("stored value should be RFixed, got %T", v)
+		}
+		if got := fp.StringValue(); got != "1500.25000000" {
+			t.Errorf("string 1500.25 → %q, want 1500.25000000", got)
+		}
+	})
+
+	t.Run("string off the grid or not a number is rejected", func(t *testing.T) {
+		before, _ := refEntity.Get(amountName)
+		for _, s := range []string{"0.000000001", "12abc", "", "null"} {
+			if err := refEntity.Put(amountName, dtrules.GetRString(s)); err == nil {
+				t.Errorf("Put %q into fixed field must error", s)
+			}
+		}
+		if after, _ := refEntity.Get(amountName); after != before {
+			t.Errorf("a refused Put changed the field: %v → %v", before, after)
+		}
+	})
+
 	t.Run("RFixed passes through unchanged", func(t *testing.T) {
 		fp, _ := dtrules.GetRFixedFromString("3.14159265")
 		if err := refEntity.Put(amountName, fp); err != nil {

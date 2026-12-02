@@ -462,6 +462,20 @@ A field that is simply absent from the input is not a violation: it takes its
 default. The check applies to values supplied, and an illegal default is a
 `dtrules validate` error rather than a run-time one.
 
+**Coercion to the declared type.** The canonical data file hands each scalar
+to `entity.Put` as text, and `Put` coerces it to the field's declared type. A
+value that cannot be coerced fails the load the same way a constraint
+violation does, naming `entity.field` and the text; it is never dropped in
+favour of the default (#1337). A `fixed` field takes decimal text exactly
+(`1500.25`, `1500.25fp`) through `dtrules.ParseRFixedExact`, which refuses a
+digit beyond the 10^-8 grid rather than truncating it; `PromoteToRFixed`, the
+arithmetic promotion, still takes no string. A `date` field takes the two
+forms `datafile.Write` produces, `YYYY-MM-DD` and RFC 3339, so a saved file
+reads back. An empty element carries no value except for a `string` field,
+where it is the empty string; any other field keeps its default. The XML and
+JSON mapping loaders still read an unparseable number as 0; that leniency is
+separate and unchanged.
+
 **Where they are not.** A rule's own assignment is never refused. `set
 patient.diagnosis = "Bannana"` runs. A constraint describes what the outside
 world may hand in, not what the rules may compute — a rule set is allowed to
