@@ -376,6 +376,18 @@ and writes it on the `--save` root as `<dtrules-data changed="true|false">`.
 A tag that resolves against nothing is dropped silently at load; this is why
 §2.7 validates mappings at authoring time.
 
+**Defaults.** A field with no `default_value` (or an empty one) starts every
+run as null; a field with one starts holding it. A missing-fact guard depends
+on the difference — an absent fact must read as null, not as a value — so a
+default can be removed as well as set. On `dtrules edd patch` `update-field`
+(and the MCP `edd_patch` tool), leaving `default` out keeps the field's
+default, a string replaces it, and `"default": null` removes it; the XML and
+the workbook lose it in the same operation (#1344). The field types the
+authoring API accepts — `string`, `integer`, `long`, `double`, `boolean`,
+`date`, `bigint`, `fixed`, `array`, `entity` — are exactly the enum `dtrules
+edd schema` emits; `authoring.FieldTypes()` is the list and a test holds the
+schema to it.
+
 **Collection.** A field the EDD marks `collect` carries a question, and a run
 may reach it without having a value. A `Collector` attached to the state is
 called just before such a field is read; with none attached execution is pure
@@ -528,7 +540,11 @@ nil check, so a project that declares none pays nothing.
 1. **unique table names** across every file in the project
 2. **build idempotency** — rebuilding from the committed Excel changes nothing.
    The rebuild includes mappings (`_map.xlsx` → `_map.xml`), which run outside
-   the sync pipeline and were never compared before #1300.
+   the sync pipeline and were never compared before #1300. A rule file that
+   differs says why it is refused and how to mend it: it is generated from its
+   workbook, so the change belongs in the workbook (then `dtrules build`) or
+   in `dtrules table`/`edd`/`map`, which write both. A hand-written or
+   hand-reformatted file fails here even when it means the same thing (#1344).
 3. **workbook provenance** — rebuilt on a copy with every rule file removed,
    each committed `_dt.xml`, `_edd.xml` and `_map.xml` comes back. Idempotency
    cannot see a file no workbook writes: its rebuild leaves the file in place,

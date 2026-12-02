@@ -1343,7 +1343,8 @@ Max Length, Max Words), so editing the workbook and running 'dtrules build'
 is the other way to declare it. A workbook grows those columns the first
 time a field in it declares a constraint. On a patch, omitting a constraint
 keeps what the field has; "allowed_values": [] and "max_length": "0" clear
-it.
+it. The same holds for a default: omitted it stays, and "default": null
+removes it, so a fact nobody supplies reads as null.
 
 An entity's own comment lives in the Description cell (column H) of its
 header row on the EDD sheet, the "(N attributes)" row, and 'edd get'/'edd put'

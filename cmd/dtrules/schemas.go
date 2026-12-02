@@ -193,7 +193,7 @@ const eddSchemaJSON = `{
               "required": ["name", "type"],
               "properties": {
                 "name":    {"type": "string"},
-                "type":    {"type": "string", "enum": ["string", "integer", "long", "double", "boolean", "date", "bigint", "array", "entity"]},
+                "type":    {"type": "string", "enum": ["string", "integer", "long", "double", "boolean", "date", "bigint", "fixed", "array", "entity"]},
                 "subtype": {"type": "string"},
                 "default": {"type": "string"},
                 "access":  {"type": "string", "enum": ["r", "w", "rw", ""]},
@@ -261,7 +261,7 @@ const eddPatchSchema = `{
         "name":    {"type": "string"},
         "type":    {"type": "string"},
         "subtype": {"type": "string"},
-        "default": {"type": "string"},
+        "default": {"type": ["string", "null"], "description": "update-field: omit to keep the existing default, null to remove it so a fact nobody supplies loads as null (#1344)"},
         "access":  {"type": "string"},
         "input":   {"type": "string"},
         "comment": {"type": "string"},

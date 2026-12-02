@@ -235,6 +235,16 @@ func checkBuildIdempotency(projectDir, xmlDir, excelDir string, opts *verifyOpti
 		for _, d := range diffs {
 			rel, _ := filepath.Rel(projectDir, filepath.Join(sub.orig, d.path))
 			msg := fmt.Sprintf("%s: %s", rel, d.reason)
+			if d.reason == reasonDiffers && isAuthoredRuleXML(filepath.Join(sub.orig, d.path)) {
+				// Say which rule is broken and how to mend it: a rule file
+				// written or reformatted by hand fails here even when it
+				// means the same thing, because the file is generated (#1344).
+				msg += ". This file is generated from its workbook, so an edit " +
+					"made to the XML alone does not survive `dtrules build`. " +
+					"Make the change in the workbook and run `dtrules build`, or " +
+					"through `dtrules table`/`edd`/`map`, which write both; " +
+					"`--diff` shows what differs"
+			}
 			df := ""
 			if opts.diff && d.diffText != "" {
 				df = d.diffText
@@ -364,6 +374,10 @@ func isAuthoredRuleXML(path string) bool {
 	return false
 }
 
+// reasonDiffers is the drift reason for a file whose bytes differ from what
+// the build writes.
+const reasonDiffers = "content differs from build output"
+
 type fileDiff struct {
 	path     string
 	reason   string
@@ -414,7 +428,7 @@ func compareDirectories(orig, built string) ([]fileDiff, error) {
 			diff := simpleDiff(rel, origData, builtData)
 			diffs = append(diffs, fileDiff{
 				path:     rel,
-				reason:   "content differs from build output",
+				reason:   reasonDiffers,
 				diffText: diff,
 			})
 		}

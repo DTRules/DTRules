@@ -20,6 +20,7 @@ package main
 // cheap to unmarshal.
 
 import (
+	"encoding/json"
 	"fmt"
 	"strings"
 
@@ -454,6 +455,31 @@ type eddPatchOp struct {
 	Field   *AttributeJSON `json:"field,omitempty"`
 	Name    string         `json:"name,omitempty"`
 	Comment string         `json:"comment,omitempty"`
+
+	// clearDefault records that the op carried "default": null in its
+	// field. A missing "default" leaves the default as it is and a string
+	// replaces it; only an explicit null removes it (#1344). AttributeJSON
+	// decodes both absent and null as "", so the raw field is read for it.
+	clearDefault bool
+}
+
+// UnmarshalJSON decodes the op and notes whether field.default was an
+// explicit null.
+func (p *eddPatchOp) UnmarshalJSON(data []byte) error {
+	type plain eddPatchOp
+	if err := json.Unmarshal(data, (*plain)(p)); err != nil {
+		return err
+	}
+	var raw struct {
+		Field map[string]json.RawMessage `json:"field"`
+	}
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+	if v, ok := raw.Field["default"]; ok && strings.TrimSpace(string(v)) == "null" {
+		p.clearDefault = true
+	}
+	return nil
 }
 
 func (p *eddPatchOp) hint() string {
@@ -493,7 +519,9 @@ func (p *eddPatchOp) apply(e *authoring.EDD) error {
 		if ent == nil {
 			return fmt.Errorf("entity %q not found", p.Entity)
 		}
-		return ent.UpdateAttribute(p.Field.Name, attributeFromJSON(*p.Field))
+		attr := attributeFromJSON(*p.Field)
+		attr.ClearDefault = p.clearDefault
+		return ent.UpdateAttribute(p.Field.Name, attr)
 
 	case "delete-field":
 		if p.Entity == "" || p.Name == "" {
